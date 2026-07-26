@@ -3,20 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thesis Defense · Nick Rober</title>
-
-<!--
-==================================================================
-  Nick Rober — PhD thesis defense page. Content is filled in.
-
-  PHOTOS  ... photos/01.jpeg … photos/14.jpeg are the door-to-door
-             route, in order (start outside Bldg 33 → room 33-218).
-             Originals live in "iCloud Photos/" (IMG_2124 → IMG_2111).
-  MAP     ... pinned to 42.360056, -71.094444 (just outside Bldg 33).
-             To swap in your own Google Maps pin, replace the
-             <iframe src="…"> in section 01.
-==================================================================
--->
+<title>PhD Defense · Nick Rober</title>
 
 <link rel="icon" type="image/png" href="/images/favicon-32x32.png?v=M44lzPylqQ" sizes="32x32">
 <link rel="icon" type="image/png" href="/images/favicon-96x96.png?v=M44lzPylqQ" sizes="96x96">
@@ -35,9 +22,7 @@
     --hair:#D5DCE3;
     --amber:#D98A2B;
     --amber-deep:#B86F1B;
-    --path:#177E89;
     --card:#FFFFFF;
-    --goal-glow:rgba(217,138,43,.18);
   }
 
   *{box-sizing:border-box;}
@@ -111,8 +96,6 @@
     font-size:18px;line-height:1.15;
   }
   .brief .v small{display:block;font-weight:400;font-size:12px;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;margin-top:5px;letter-spacing:.02em;line-height:1.4;}
-  .brief a.v{color:var(--amber-deep);text-decoration:none;}
-  .brief a.v:hover{text-decoration:underline;}
 
   @media(max-width:560px){
     .brief{grid-template-columns:1fr 1fr;}
@@ -128,7 +111,7 @@
   @keyframes rect-appear{from{opacity:0;}to{opacity:1;}}
   @keyframes pop{from{opacity:0;transform:scale(.4);}to{opacity:1;transform:scale(1);}}
 
-  /* ---------- SECTIONS ---------- */
+  /* ---------- VIDEO SECTION ---------- */
   .block{padding:30px 0;border-top:1px solid var(--hair);}
   .block-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;}
   .block-no{
@@ -139,43 +122,12 @@
     font-family:"Space Grotesk",sans-serif;font-weight:600;
     font-size:clamp(22px,4.5vw,28px);margin:0;letter-spacing:-.01em;
   }
-  .lede{color:var(--ink-soft);margin:-8px 0 26px;font-size:15.5px;}
 
-  /* ---------- MAP ---------- */
-  .map-frame{
+  .video-frame{
     border:1px solid var(--hair);border-radius:14px;overflow:hidden;
-    background:var(--card);aspect-ratio:16/10;width:100%;
+    background:#000;aspect-ratio:16/9;width:100%;
   }
-  .map-frame iframe{width:100%;height:100%;border:0;display:block;}
-  .map-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;}
-  .btn{
-    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
-    letter-spacing:.04em;text-decoration:none;padding:13px 20px;border-radius:10px;
-    display:inline-flex;align-items:center;gap:8px;transition:transform .12s ease,background .12s ease;
-  }
-  .btn-primary{background:var(--amber);color:#fff;}
-  .btn-primary:hover{background:var(--amber-deep);transform:translateY(-1px);}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--hair);}
-  .btn-ghost:hover{border-color:var(--ink-soft);transform:translateY(-1px);}
-
-  /* ---------- PHOTO WALKTHROUGH ---------- */
-  .walk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:34px;}
-  .stop figure{margin:0;}
-  .stop img{
-    width:100%;height:auto;display:block;border-radius:14px;
-    border:1px solid var(--hair);background:var(--paper-2);
-  }
-  .stop figcaption{display:flex;gap:14px;align-items:flex-start;margin-top:14px;}
-  .stop .num{
-    flex:none;width:34px;height:34px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
-    background:var(--paper);border:2.5px solid var(--amber);color:var(--amber-deep);
-  }
-  .stop.goal .num{background:var(--amber);color:#fff;box-shadow:0 0 0 6px var(--goal-glow);}
-  .stop .cap{font-size:15.5px;line-height:1.5;padding-top:4px;}
-  .stop .cap b{font-weight:600;}
-  .stop.goal .cap b{color:var(--amber-deep);}
+  .video-frame iframe{width:100%;height:100%;border:0;display:block;}
 
   /* ---------- FOOTER ---------- */
   footer{padding:42px 0 60px;border-top:1px solid var(--hair);margin-top:8px;color:var(--ink-soft);}
@@ -246,134 +198,40 @@
         <div class="v">33-206<small>Building 33 · AeroAstro</small></div>
       </div>
       <div>
-        <div class="k">Remote</div>
-        <a class="v" href="https://mit.zoom.us/j/6995360689" target="_blank" rel="noopener">Join on Zoom<small>ID 699 536 0689</small></a>
+        <div class="k">Contact</div>
+        <div class="v" style="font-size:15px;"><a href="mailto:nrober@mit.edu" style="color:var(--amber-deep);text-decoration:none;">nrober@mit.edu</a><small>Questions welcome</small></div>
       </div>
     </div>
-    <a class="btn btn-ghost" href="https://calendar.app.google/DyASvZWRgCpaRe3L7" target="_blank" rel="noopener" style="display:flex;justify-content:center;margin-top:12px;">+ Add to Google Calendar</a>
   </div>
 </header>
 
-<!-- ============ MAP ============ -->
+<!-- ============ VIDEO ============ -->
 <section class="block">
   <div class="wrap">
     <div class="block-head">
       <span class="block-no">01</span>
-      <h2>On the map</h2>
+      <h2>Watch the defense</h2>
     </div>
-    <p class="lede">Pinned just outside Building 33 (AeroAstro) — the exact spot where the photo route below begins.</p>
-
-    <div class="map-frame">
+    <div class="video-frame">
       <iframe
-        src="https://maps.google.com/maps?q=42.360056,-71.094444&z=17&output=embed"
-        title="Map: starting point outside MIT Building 33"
-        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        src="https://www.youtube.com/embed/5QSnSvOgDVw"
+        title="Nick Rober PhD Defense — Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
     </div>
-
-    <div class="map-actions">
-      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=42.360056,-71.094444" target="_blank" rel="noopener">Open in Google Maps →</a>
-      <a class="btn btn-ghost" href="https://maps.apple.com/?ll=42.360056,-71.094444&q=AeroAstro%20(Building%2033)" target="_blank" rel="noopener">Open in Apple Maps</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PHOTO WALKTHROUGH ============ -->
-<section class="block">
-  <div class="wrap">
-    <div class="block-head">
-      <span class="block-no">02</span>
-      <h2>Door to door, in photos</h2>
-    </div>
-    <p class="lede">From the pin above to the conference room, step by step. The last frame is the door — Room 33-206.</p>
-
-    <ol class="walk">
-      <li class="stop">
-        <figure>
-          <img src="photos/01.jpeg" alt="Lawn and walkway in front of MIT Building 33" width="1440" height="1080" decoding="async">
-          <figcaption><span class="num">01</span><span class="cap"><b>Start outside Building 33.</b> You're at the pin, on the lawn in front of the AeroAstro building. Head toward the stone stairs.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/02.jpeg" alt="Approaching the main entrance of Building 33" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">02</span><span class="cap"><b>Walk up to the main entrance.</b> Make for the doors at the top of the steps.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/03.jpeg" alt="Ornate central entrance doors at the top of the steps" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">03</span><span class="cap"><b>Go in through the front doors.</b> The tall ornate doors lead into the lobby.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/04.jpeg" alt="Interior lobby with a sky-and-clouds mural beside a staircase" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">04</span><span class="cap"><b>Cross the lobby.</b> Pass the sky mural and head for the stairwell (Stair 2) straight ahead.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/06.jpeg" alt="Base of the stairwell, stairs leading up" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">05</span><span class="cap"><b>Start up the stairs.</b> Take Stair 2 up toward Level 2.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/09.jpeg" alt="Hallway with windows along one side" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">06</span><span class="cap"><b>Follow the hallway.</b> Past the windows, straight ahead.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/10.jpeg" alt="Level 2 stairwell marker for Building 33, Stair 2" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">07</span><span class="cap"><b>You're on Level 2.</b> The marker confirms Building 33, Stair 2, Level 2. Keep going.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/11.jpeg" alt="Corridor with a large astrophotograph on the wall" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">08</span><span class="cap"><b>Into the corridor.</b> Continue along, past the astrophotograph on your right.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/12.jpeg" alt="Long hallway with a blue stripe along the wall" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">09</span><span class="cap"><b>Down the long hallway.</b> Follow the blue stripe on the wall.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/13.jpeg" alt="Near the end of the hallway, doors ahead" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">10</span><span class="cap"><b>Almost there.</b> The room is further ahead.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop">
-        <figure>
-          <img src="photos/14.jpeg" alt="Alcove entry" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">11</span><span class="cap"><b>Door 1: Hidden inside this alcove!</b> You're almost there! The room is through this alcove.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop goal">
-        <figure>
-          <img src="photos/16.jpeg" alt="Door 1 of Room 33-206, Department of Aeronautics and Astronautics" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">12</span><span class="cap"><b>Door 1: Straight ahead!</b> You made it! Inside the alcove, the door is straight ahead.</span></figcaption>
-        </figure>
-      </li>
-      <li class="stop goal">
-        <figure>
-          <img src="photos/17.jpeg" alt="Door 2 of Room 33-206, Department of Aeronautics and Astronautics" width="1440" height="1080" loading="lazy" decoding="async">
-          <figcaption><span class="num">13</span><span class="cap"><b>Door 2: Around the corner!</b> The back entrance to the room can also be found towards the stairwell and around the corner! Please use this door if you're arriving after 1:05.</span></figcaption>
-        </figure>
-      </li>
-    </ol>
   </div>
 </section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="sig">See you there. Thanks for coming!</div>
-    <div class="meta">Questions? <a href="mailto:nrober@mit.edu">nrober@mit.edu</a></div>
+    <div class="sig">Thanks for watching!</div>
+    <div class="meta">
+      Questions? <a href="mailto:nrober@mit.edu">nrober@mit.edu</a>
+      &nbsp;·&nbsp;
+      <a href="/defense/defense_instructions_obsolete">Archived content</a>
+    </div>
   </div>
 </footer>
 
