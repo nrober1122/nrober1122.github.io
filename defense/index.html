@@ -72,7 +72,7 @@
     color:var(--ink);
     max-width:100%;
     line-height:1.28;
-    margin:0 0 104px;
+    margin:0 0 20px;
   }
 
   /* mission-brief readout */
@@ -129,10 +129,18 @@
   }
   .video-frame iframe{width:100%;height:100%;border:0;display:block;}
 
+  /* ---------- TOP NAV ---------- */
+  .topnav{padding:16px 0;border-bottom:1px solid var(--hair);}
+  .topnav a{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;
+    letter-spacing:.06em;color:var(--ink-soft);text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .topnav a:hover{color:var(--ink);}
+
   /* ---------- FOOTER ---------- */
   footer{padding:42px 0 60px;border-top:1px solid var(--hair);margin-top:8px;color:var(--ink-soft);}
-  footer .sig{font-family:"Space Grotesk",sans-serif;font-size:15px;color:var(--ink);}
-  footer .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;margin-top:8px;letter-spacing:.04em;}
+  footer .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;}
   footer a{color:var(--amber-deep);text-decoration:none;font-weight:500;}
   footer a:hover{text-decoration:underline;}
 
@@ -148,6 +156,12 @@
 </style>
 </head>
 <body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="/">← nrober1122.github.io</a>
+  </div>
+</nav>
 
 <!-- ============ HERO ============ -->
 <header class="hero">
@@ -181,37 +195,7 @@
   </svg>
   <div class="wrap hero-grid">
     <div class="eyebrow">PhD Thesis Defense · MIT AeroAstro · Aerospace Controls Lab</div>
-    <h1>Nick's PhD&nbsp;Defense</h1>
-    <p class="thesis">Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty</p>
-
-    <div class="brief">
-      <div>
-        <div class="k">Date</div>
-        <div class="v">Mon, Jul 20<small>2026</small></div>
-      </div>
-      <div>
-        <div class="k">Time</div>
-        <div class="v">1:00 PM<small>– 3:00 PM ET</small></div>
-      </div>
-      <div>
-        <div class="k">Room</div>
-        <div class="v">33-206<small>Building 33 · AeroAstro</small></div>
-      </div>
-      <div>
-        <div class="k">Contact</div>
-        <div class="v" style="font-size:15px;"><a href="mailto:nrober@mit.edu" style="color:var(--amber-deep);text-decoration:none;">nrober@mit.edu</a><small>Questions welcome</small></div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- ============ VIDEO ============ -->
-<section class="block">
-  <div class="wrap">
-    <div class="block-head">
-      <span class="block-no">01</span>
-      <h2>Watch the defense</h2>
-    </div>
+    <p class="thesis">Title: Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty</p>
     <div class="video-frame">
       <iframe
         src="https://www.youtube.com/embed/5QSnSvOgDVw"
@@ -221,12 +205,11 @@
         allowfullscreen></iframe>
     </div>
   </div>
-</section>
+</header>
 
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="sig">Thanks for watching!</div>
     <div class="meta">
       Questions? <a href="mailto:nrober@mit.edu">nrober@mit.edu</a>
       &nbsp;·&nbsp;
