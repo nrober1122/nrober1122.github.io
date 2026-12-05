@@ -1,94 +1,69 @@
 {% include base_path %}
 
-{% if post.header.teaser %}
-  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-  {% assign teaser = site.teaser %}
-{% endif %}
-
 {% if post.id %}
   {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
 {% else %}
   {% assign title = post.title %}
 {% endif %}
 
- <table>
- <tr>
- <td style="width: 300px"><img src="/images/publications/{{ post.image }}" width=250px style="border: 2px solid black; float:left; margin-right:15px; border-radius: 20px;"/></td>
- <td>
- <div>
-    <h2 style="margin-top: 10px; margin-bottom: 0px;">{{ title }}</h2>
+{% assign authors = post.authors | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
+{% assign authors = authors | replace: '"{o}', 'ö' %}
+{% assign authors = authors | replace: '"{u}', 'ü' %}
 
-    {% assign authors = post.authors | replace_first: 'Nicholas Rober', '<b style="color: #ffffff;">Nicholas Rober</b>' %}
-    {% assign authors = authors | replace: '"{o}', 'ö' %}
-    {% assign authors = authors | replace: '"{u}', 'ü' %}
-    <h3 style="font-weight: normal; margin-top: 10px; margin-bottom: 0px;">{{ authors }}</h3>
-    {% if post.type contains "thesis" %}
-      <h3 style="font-weight: normal; margin-top: 10px; margin-bottom: 0px;">{% if post.type contains "phd" %}PhD{% else %}SM{% endif %} Thesis, {{ post.year }}</h3>
-      <h3 style="font-weight: normal; margin-top: 10px; margin-bottom: 0px;">MIT Department of Aeronautics and Astronautics</h3>
-    {% else %}
-      <h3 style="font-weight: normal; margin-top: 10px; margin-bottom: 0px;">
-      {{ post.venue }}, {{ post.year }}
-      {% if post.status == "in review" %}
-        (in review)
-      {% elsif post.status == "accepted" %}
-        (accepted)
-      {% elsif post.status == "to appear" %}
-        (to appear)
+<article class="pub">
+  <div class="pub__thumb">
+    <img src="{{ base_path }}/images/publications/{{ post.image }}" alt="" loading="lazy">
+  </div>
+
+  <div class="pub__body">
+    <h3 class="pub__title">{{ title }}</h3>
+    <p class="pub__authors">{{ authors }}</p>
+
+    <p class="pub__venue">
+      {% if post.type contains "thesis" %}
+        {% if post.type contains "phd" %}PhD{% else %}SM{% endif %} Thesis, MIT Department of Aeronautics and Astronautics, {{ post.year }}
+      {% else %}
+        {{ post.venue }}, {{ post.year }}
+        {% if post.status == "in review" %}<span class="pub__status">In review</span>
+        {% elsif post.status == "accepted" %}<span class="pub__status">Accepted</span>
+        {% elsif post.status == "to appear" %}<span class="pub__status">To appear</span>
+        {% endif %}
       {% endif %}
-      </h3>
+    </p>
+
+    {% if post.awards and post.awards != "" and post.awards != "N/A" %}
+      <ul class="pub__awards">
+        {% assign awards = post.awards | split: ", " %}
+        {% for award in awards %}
+          <li><i class="fas fa-award" aria-hidden="true"></i> {{ award }}</li>
+        {% endfor %}
+      </ul>
     {% endif %}
 
-    {% if post.awards != "N/A" %}
-      {% assign awards = post.awards | split: ", " %}
-      {% for award in awards %}
-        <h3 style="color: rgb(0, 225, 0); margin-top: 10px; margin-bottom: 0px;">
-          {{ award }}
-        </h3>
-      {% endfor %}
-    {% endif %}
+    <div class="pub__links">
+      {% if post.arxiv != "" and post.arxiv != "N/A" %}
+        <a class="pub__link" href="{{ post.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
+      {% endif %}
 
-    <h3 style="margin-top: 10px; margin-bottom: 0px;">
+      {% if post.links_to_code contains "," %}
+        {% assign codes = post.links_to_code | split: ", " %}
+        {% for code in codes %}
+          {% assign code_info = code | split: ": " %}
+          <a class="pub__link" href="{{ code_info.last }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> {{ code_info.first }}</a>
+        {% endfor %}
+      {% elsif post.links_to_code != "" and post.links_to_code != "N/A" %}
+        <a class="pub__link" href="{{ post.links_to_code }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
+      {% endif %}
 
-        <!-- Arxiv Paper -->
-        {% if post.arxiv != "" and post.arxiv != "N/A" %}
-          <a style="text-decoration: none;" href="{{ post.arxiv }}" target="_blank">Paper <i class="fa fa-file"></i></a>&nbsp;&nbsp;&nbsp;
-        {% endif %}
+      {% if post.links_to_video != "" and post.links_to_video != "N/A" %}
+        <a class="pub__link" href="{{ post.links_to_video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>
+      {% endif %}
 
-        <!-- Code -->
-        {% if post.links_to_code contains "," %}
-          {% assign codes = post.links_to_code | split: ", " %}
-          Code: [
-          {% for code in codes %}
-            {% assign code_info = code | split: ": " %}
-            <a style="text-decoration: none;" href="{{ code_info.last }}" target="_blank">{{ code_info.first }} <i class="fa fa-code"></i></a>
-            {% if code != codes.last %}
-              ,&nbsp;
-            {% endif %}
-          {% endfor %}
-          ]&nbsp;&nbsp;&nbsp;
-        {% elsif post.links_to_code != "" and post.links_to_code != "N/A" %}
-          <a style="text-decoration: none;" href="{{ post.links_to_code }}" target="_blank">Code <i class="fa fa-code"></i></a>&nbsp;&nbsp;&nbsp;
-        {% endif %}
+      {% if post.links_to_website != "" and post.links_to_website != "N/A" %}
+        <a class="pub__link" href="{{ post.links_to_website }}" target="_blank" rel="noopener"><i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>
+      {% endif %}
 
-        <!-- Video -->
-        {% if post.links_to_video != "" and post.links_to_video != "N/A" %}
-          <a style="text-decoration: none;" href="{{ post.links_to_video }}" target="_blank">Video <i class="fa fa-film"></i></a>&nbsp;&nbsp;&nbsp;
-        {% endif %}
-
-        <!-- Website -->
-        {% if post.links_to_website != "" and post.links_to_website != "N/A" %}
-          <a style="text-decoration: none;" href="{{ post.links_to_website }}" target="_blank">Website <i class="fa fa-globe-americas"></i></a>&nbsp;&nbsp;&nbsp;
-        {% endif %}
-
-        <!-- Citation -->
-        <a style="text-decoration: none;" href="{{ base_path }}{{ post.url }}" target="_blank">Cite <i class="fa fa-quote-right"></i></a>&nbsp;&nbsp;&nbsp;
-    </h3>
-<!--      <h5>
-         <a href="https://ieeexplore.ieee.org/document/9638658" target="_blank">IEEE Xplore <i class="fa fa-file"></i></a>
-         &nbsp;&nbsp;&nbsp;
-     </h5> -->
- </div>
- </td>
- </tr>
- </table>
+      <a class="pub__link" href="{{ base_path }}{{ post.url }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</a>
+    </div>
+  </div>
+</article>

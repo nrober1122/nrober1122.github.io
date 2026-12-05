@@ -1,0 +1,37 @@
+---
+layout: default
+---
+
+{% include base_path %}
+{% assign author = site.author %}
+
+<main id="main" role="main">
+
+  <section class="hero wrap">
+    <div class="hero__text">
+      {% if page.hero.eyebrow %}<p class="hero__eyebrow">{{ page.hero.eyebrow }}</p>{% endif %}
+      <h1 class="hero__name">{{ site.name }}</h1>
+      {% if page.hero.summary %}<p class="hero__summary">{{ page.hero.summary }}</p>{% endif %}
+      <ul class="hero__links">
+        {% if author.email %}<li><a class="chip" href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>{% endif %}
+        <li><a class="chip" href="{{ base_path }}/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i> CV</a></li>
+        {% if author.googlescholar %}<li><a class="chip" href="{{ author.googlescholar }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Scholar</a></li>{% endif %}
+        {% if author.github %}<li><a class="chip" href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>{% endif %}
+        {% if author.linkedin %}<li><a class="chip" href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>{% endif %}
+      </ul>
+    </div>
+    <div class="hero__portrait">
+      <img src="{{ base_path }}/images/{{ author.avatar }}" alt="Portrait of {{ site.name }}">
+    </div>
+  </section>
+
+  <figure class="figure wrap">
+    {% include reach-figure.svg %}
+    <figcaption id="fig1-cap"><span class="figure__no">Fig. 1</span> {{ page.hero.caption }}</figcaption>
+  </figure>
+
+  <div class="wrap prose home-prose">
+    {{ content }}
+  </div>
+
+</main>

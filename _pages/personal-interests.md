@@ -1,5 +1,6 @@
 ---
 layout: archive
+title: "Personal Interests"
 permalink: /personal-interests/
 author_profile: true
 ---

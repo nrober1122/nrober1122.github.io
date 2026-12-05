@@ -1,5 +1,6 @@
 ---
 layout: archive
+title: "CommLab"
 permalink: /commlab/
 author_profile: true
 ---

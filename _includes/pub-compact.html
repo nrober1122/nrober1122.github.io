@@ -1,0 +1,10 @@
+{% include base_path %}
+{% if post.arxiv != "" and post.arxiv != "N/A" %}{% assign href = post.arxiv %}{% else %}{% assign href = base_path | append: post.url %}{% endif %}
+{% assign authors = post.authors | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
+<li class="pubc">
+  <span class="pubc__year">{{ post.year }}</span>
+  <div>
+    <a class="pubc__title" href="{{ href }}">{{ post.title }}</a>
+    <div class="pubc__meta">{{ authors }} &middot; <i>{{ post.venue }}</i></div>
+  </div>
+</li>

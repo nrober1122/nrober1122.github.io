@@ -1,0 +1,943 @@
+/* ==========================================================================
+   SITE THEME
+   Crisp single-column layout layered over the Minimal Mistakes base.
+   Everything site-specific lives here; vendored theme partials stay mostly
+   untouched. Colors/fonts come from _variables.scss.
+   ========================================================================== */
+
+$wrap: 880px;
+$radius: 10px;
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
+
+/* ---------- Base ---------- */
+
+html {
+  font-size: 16px;
+  background: $paper;
+  scroll-padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @include breakpoint($medium) {
+    font-size: 16px;
+  }
+}
+
+body {
+  padding-bottom: 0;
+  font-family: $body-font;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: $ink;
+  background: $paper;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: $accent-soft;
+}
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.wrap {
+  max-width: $wrap;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+#main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  animation: none;
+  float: none;
+}
+
+#main.wrap {
+  max-width: $wrap;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $display-font;
+  font-weight: 600;
+  color: $ink;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+
+  &:hover {
+    color: $link-color-hover;
+  }
+
+  &:visited {
+    color: $accent;
+  }
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid $hair;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+}
+
+.topbar__name {
+  font-family: $display-font;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: $ink !important;
+}
+
+.topbar__nav {
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    position: relative;
+    padding: 0.2rem 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: $ink-soft !important;
+    transition: color 0.15s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: $accent;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s $ease;
+    }
+
+    &:hover,
+    &.is-current {
+      color: $ink !important;
+    }
+
+    &:hover::after,
+    &.is-current::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.7rem 1.25rem 0.55rem;
+  }
+
+  .topbar__nav {
+    width: 100%;
+    gap: 1.2rem;
+    padding-right: 1.5rem;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 4.5rem;
+  padding-bottom: 1.5rem;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-top: 2.5rem;
+
+    .hero__portrait {
+      order: -1;
+      justify-self: start;
+      width: 120px;
+    }
+  }
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.hero__name {
+  margin: 0 0 1rem;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.hero__summary {
+  max-width: 34em;
+  margin: 0 0 1.6rem;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: $ink-soft;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip,
+.prose a.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.4em 0.85em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $ink !important;
+  background: $paper;
+  border: 1px solid $hair;
+  border-radius: 999px;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+  i {
+    font-size: 0.9em;
+    color: $muted;
+    transition: color 0.15s ease;
+  }
+
+  &:hover {
+    border-color: $accent;
+    background: $subtle;
+
+    i {
+      color: $accent;
+    }
+  }
+}
+
+.hero__portrait {
+  justify-self: end;
+  width: 100%;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px $hair, 0 0 0 6px $paper, 0 0 0 7px $hair;
+  }
+}
+
+/* ---------- Figure 1 (reachable sets) ---------- */
+
+.figure {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0.25rem;
+
+  figcaption {
+    max-width: 46em;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid $hair;
+    font-family: $display-font;
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: $muted;
+  }
+}
+
+.figure__no {
+  font-style: normal;
+  font-weight: 600;
+  color: $ink;
+  margin-right: 0.3em;
+}
+
+.reach-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  line, path, circle, ellipse {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rf-axes line {
+    stroke: #94a3b8;
+    stroke-width: 1;
+  }
+
+  .rf-axis-head {
+    fill: #94a3b8;
+  }
+
+  .rf-math {
+    font-family: $display-font;
+    font-style: italic;
+    font-size: 15px;
+    fill: $muted;
+  }
+
+  .rf-label {
+    font-size: 19px;
+    fill: $ink-soft;
+  }
+
+  .rf-hatch {
+    stroke: #cbd5e1;
+    stroke-width: 1.6;
+  }
+
+  .rf-obs path {
+    stroke: #94a3b8;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+
+  .rf-goal circle {
+    fill: none;
+    stroke: $ink-soft;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+  }
+
+  .rf-init circle {
+    fill: rgba($accent, 0.08);
+    stroke: $accent;
+    stroke-width: 1.2;
+  }
+
+  .rf-path {
+    fill: none;
+    stroke: $ink;
+    stroke-width: 1.4;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .rf-set {
+    fill: rgba($accent, 0.05);
+    stroke: $accent;
+    stroke-width: 1;
+    stroke-opacity: 0.65;
+  }
+
+  .rf-robot path {
+    fill: $ink;
+  }
+}
+
+/* Draw-in once on load; skipped for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .reach-fig .rf-path {
+    animation: rf-draw 1.8s $ease 0.2s both;
+  }
+
+  .reach-fig .rf-set {
+    animation: rf-fade 0.5s ease both;
+    animation-delay: calc(0.35s + var(--i) * 0.11s);
+  }
+
+  .reach-fig .rf-goal,
+  .reach-fig .rf-obs {
+    animation: rf-fade 0.8s ease 0.1s both;
+  }
+}
+
+@keyframes rf-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes rf-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Prose (all body content) ---------- */
+
+.prose {
+  p, li {
+    line-height: 1.7;
+  }
+
+  p a,
+  li a {
+    text-decoration: underline;
+    text-decoration-color: rgba($accent, 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  h1, h2 {
+    margin: 3rem 0 1rem;
+    padding: 0;
+    border: 0;
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  hr {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid $hair;
+  }
+
+  img {
+    border-radius: 6px;
+  }
+}
+
+/* Paper-style section numbers on the home page: "§1 Research" */
+.home-prose {
+  counter-reset: sec;
+  padding-bottom: 2rem;
+
+  > h2 {
+    counter-increment: sec;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: 4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $hair;
+
+    &::before {
+      content: "\00a7" counter(sec);
+      font-size: 0.8em;
+      font-weight: 400;
+      color: $accent;
+    }
+  }
+}
+
+.text-link,
+.prose a.text-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  &::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 0.35em;
+    transition: transform 0.2s $ease;
+  }
+
+  &:hover::after {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------- Page header (interior pages) ---------- */
+
+#main.page-main {
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+}
+
+.page-head {
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $hair;
+}
+
+.page-head__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.page-head__meta {
+  margin: 0.6rem 0 0;
+  color: $muted;
+  font-size: 0.95rem;
+}
+
+.archive {
+  width: auto;
+  float: none;
+  margin: 0;
+  padding: 0;
+
+  > h1:first-child,
+  > h2:first-child {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Featured research cards ---------- */
+
+.feature__wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0.5rem;
+  border: 0;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+
+  .feature__item {
+    width: auto;
+    margin: 0;
+    float: none;
+  }
+
+  .archive__item {
+    height: 100%;
+    overflow: hidden;
+    background: $paper;
+    border: 1px solid $hair;
+    border-radius: $radius;
+    transition: transform 0.25s $ease, box-shadow 0.25s $ease, border-color 0.25s ease;
+  }
+
+  a.feature__link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feature__item:hover .archive__item {
+    transform: translateY(-2px);
+    box-shadow: $shadow;
+    border-color: darken($hair, 8%);
+  }
+
+  .archive__item-teaser {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid $hair;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0;
+      transition: transform 0.5s $ease;
+    }
+  }
+
+  .feature__item:hover .archive__item-teaser img {
+    transform: scale(1.03);
+  }
+
+  .archive__item-body {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .archive__item-title {
+    margin: 0;
+    font-family: $display-font;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $ink;
+    text-decoration: none;
+  }
+
+  .feature__venue {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: $muted;
+  }
+}
+
+/* ---------- Compact publication list (home) ---------- */
+
+.pubc-list {
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pubc {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid $hair;
+
+  &:first-child {
+    border-top: 1px solid $hair;
+  }
+}
+
+.pubc__year {
+  padding-top: 0.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: $muted;
+}
+
+.prose a.pubc__title {
+  font-family: $display-font;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.pubc__meta {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: $muted;
+}
+
+/* ---------- Publications page ---------- */
+
+.pub {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid $hair;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.pub__thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid $hair;
+  border-radius: 8px;
+  background: #fff;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0 !important;
+    transition: transform 0.5s $ease;
+  }
+}
+
+.pub:hover .pub__thumb img {
+  transform: scale(1.03);
+}
+
+.pub .pub__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pub .pub__authors,
+.pub .pub__venue {
+  margin: 0 0 0.2rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: $muted;
+}
+
+.pub .pub__venue {
+  font-style: italic;
+}
+
+.pub__me {
+  font-weight: 600;
+  color: $ink;
+}
+
+.pub__status {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.55em;
+  font-size: 0.8em;
+  font-style: normal;
+  font-weight: 500;
+  color: $accent;
+  background: $accent-soft;
+  border-radius: 999px;
+}
+
+.pub .pub__awards {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0 0 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #92400e;
+  }
+
+  i {
+    margin-right: 0.35em;
+    color: #b45309;
+  }
+}
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.pub a.pub__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.7em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: $ink-soft;
+  text-decoration: none;
+  background: $paper;
+  border: 1px solid $hair;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  i {
+    font-size: 0.9em;
+    color: $muted;
+  }
+
+  &:hover {
+    color: $accent;
+    border-color: $accent;
+
+    i {
+      color: $accent;
+    }
+  }
+}
+
+/* ---------- News ---------- */
+
+.news ul {
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.news li {
+  position: relative;
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 8.5rem;
+  border-bottom: 1px solid $hair;
+
+  &:first-child {
+    border-top: 1px solid $hair;
+  }
+
+  .news__date {
+    position: absolute;
+    left: 0;
+    top: 0.95rem;
+  }
+
+  @media (max-width: 560px) {
+    padding-left: 0;
+
+    .news__date {
+      position: static;
+      display: block;
+    }
+  }
+}
+
+.news__date {
+  padding-top: 0.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: $muted;
+}
+
+/* ---------- Misc pages ---------- */
+
+.cv-frame {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  border: 1px solid $hair;
+  border-radius: $radius;
+}
+
+code {
+  background: $subtle;
+  border-color: $hair;
+  color: $ink;
+}
+
+div.highlighter-rouge,
+figure.highlight {
+  border-radius: $radius;
+}
+
+div.highlighter-rouge code,
+figure.highlight code {
+  background: transparent;
+  border: 0;
+  color: #e6edf3;
+}
+
+.btn {
+  color: $ink !important;
+  background: $paper !important;
+  border: 1px solid $hair !important;
+  border-radius: 6px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 2.25rem 0 2.5rem;
+  border-top: 1px solid $hair;
+  background: $subtle;
+  font-size: 0.9rem;
+  color: $muted;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.site-footer__name {
+  font-family: $display-font;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: $ink;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: $ink-soft !important;
+
+    &:hover {
+      color: $accent !important;
+    }
+  }
+}
+
+.site-footer__copy {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+}
+
+/* ---------- Scroll reveal (opt-in via JS) ---------- */
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s $ease, transform 0.55s $ease;
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

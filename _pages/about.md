@@ -1,24 +1,34 @@
 ---
+layout: home
 permalink: /
-title:
+title: "Nicholas Rober"
 excerpt: "About me"
-author_profile: true
 redirect_from: 
   - /about/
   - /about.html
+hero:
+  eyebrow: "MIT AeroAstro &middot; Aerospace Controls Lab"
+  summary: "I develop safety guarantees for robots that rely on learned perception and control, using reachability analysis to certify how they will behave."
+  caption: "Reachable sets of a closed-loop system grow with uncertainty along its trajectory. Certifying safety means showing they never intersect the obstacle 𝒪 before reaching the goal 𝒢."
 homepage_feature_row:
   - image_path: publications/rober2026guardian.png
     title: "Safety Filtering against Adversarial Attacks"
+    venue: "L-CSS 2026"
+    url: "https://arxiv.org/abs/2602.06026"
   - image_path: publications/rober2024carv.gif
     title: "Refinement Algorithms for Safety Certification"
+    venue: "L-CSS 2025"
+    url: "https://arxiv.org/abs/2410.00145"
   - image_path: publications/rober2022backward.png
     title: "Backward Reachability for Neural Feedback Loops"
+    venue: "CDC 2022 &middot; Outstanding Student Paper"
+    url: "https://ieeexplore.ieee.org/abstract/document/9992847"
 ---
+
+## Research
 
 I am currently a PhD student in [MIT's Department of Aeronautics and Astronautics](https://aeroastro.mit.edu/) working in the [Aerospace Controls Lab](https://acl.mit.edu/) with Professor Jonathan How. 
 I got my SM degree from MIT in 2023 and my Bachelor's degree in Mechanical Engineering from the [University of Iowa](https://me.engineering.uiowa.edu/) in 2021.
-
----
 
 My research seeks to improve **safety** in robotics applications by studying the intersection of deep learning and control theory.
 Specifically, I am exploring the use of **reachability analysis** for certification and synthesis of closed-loop systems that use learned components for perception and/or control.
@@ -29,21 +39,38 @@ I also spent a summer working on applied robotics with Dr. Patrick Walters at th
 
 {% include homepage_feature_row %}
 
----
+## Recent Publications
 
-Outside of research, I'm also a fellow in the [AeroAstro Communications Lab](https://mitcommlab.mit.edu/aeroastro/). 
-As a CommLab fellow, I help develop online resources and work with peers in one-on-one coaching sessions to help build technical communication skills within our department.
+<ul class="pubc-list">
+{% assign shown = 0 %}
+{% for post in site.publications reversed %}
+  {% if shown < 4 and post.include_on_website %}
+    {% unless post.type contains "thesis" %}
+      {% include pub-compact.html %}
+      {% assign shown = shown | plus: 1 %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+</ul>
 
----
+[All publications](/publications/){: .text-link}
 
-# Recent News
-- July 2026: I successfully defended my PhD thesis, entitled "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"! Watch my defense here: [Defense Video](https://nrober1122.github.io/defense)
-- May 2026: Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
+## News
+
+<div class="news" markdown="1">
+
+- <span class="news__date">July 2026</span> I successfully defended my PhD thesis, entitled "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"! Watch my defense here: [Defense Video](https://nrober1122.github.io/defense)
+- <span class="news__date">May 2026</span> Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
 to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS and will be presented at CDC in December.
 
+</div>
 
+[Archived news](/archived-news/){: .text-link}
 
-**[Archived News](/archived-news/)**
+## Beyond Research
+
+I'm also a fellow in the [AeroAstro Communications Lab](https://mitcommlab.mit.edu/aeroastro/). 
+As a CommLab fellow, I help develop online resources and work with peers in one-on-one coaching sessions to help build technical communication skills within our department.
 
 <!---
 A data-driven personal website
