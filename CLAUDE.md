@@ -1,0 +1,37 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Personal academic website (Nicholas Rober) served by GitHub Pages at https://nrober1122.github.io. It is a Jekyll site built on the academicpages fork of the Minimal Mistakes theme. There is no test suite or linter; "building" means Jekyll renders the site, and pushing to `master` deploys it through GitHub Pages.
+
+## Commands
+
+```bash
+bundle install                      # install Ruby deps (delete Gemfile.lock and retry if it fails)
+bundle exec jekyll serve            # serve at http://localhost:4000
+bundle exec jekyll serve --config _config.yml,_config.dev.yml   # local overrides (localhost url, analytics off, expanded sass)
+```
+
+`_config.yml` is not reloaded by `jekyll serve`. Restart the server after editing it.
+
+Regenerate publications (pulls the Google Sheet, so it needs network access and pandas):
+```bash
+cd markdown_generator && python publications.py
+```
+
+`npm run build:js` re-minifies `assets/js/main.min.js`. You only need it after editing the theme JS.
+
+## Architecture / content flow
+
+- **Home page** is `_pages/about.md` (permalink `/`). Its front matter `homepage_feature_row` drives the featured-research images, and recent news is edited inline there. Older news items move to `_pages/archived-news.md`.
+- **Navigation** is defined in `_data/navigation.yml`. Site-wide author and sidebar info lives in `_config.yml` under `author:`.
+- **Publications are generated, not hand-edited.** `markdown_generator/publications.py` downloads the source Google Sheet as TSV and caches it as `markdown_generator/nrober_bib.tsv`. It then **deletes every `_publications/*.md`**, rewrites one file per row (front matter + bibtex), and writes the combined `nrober.bib` at the repo root. Manual edits to `_publications/` are overwritten on the next run, so change the spreadsheet instead.
+  - `_pages/publications.md` groups entries by the front-matter `status` field ("in review" → Pre-prints; "published"/"accepted"/"to appear" → Peer-Reviewed; `type` containing "thesis" → Theses) and filters on `include_on_website`.
+  - Each entry is rendered by `_includes/publication-single.html`. The thumbnail comes from `images/publications/<image>`, and the link buttons come from the `links_to_*` / `arxiv` / `official_link` fields.
+  - Ordering quirk (from the README): sorting uses the generated filename/date, and months come out reversed, so the spreadsheet's month numbers sometimes need adjusting to get the right display order.
+- **CV** is a git submodule at `CV/` (`git@github.com:nrober1122/CV.git`). `_pages/cv.html` embeds `CV/cv.pdf` in an iframe. CV changes must be committed and pushed in the CV repo first; then the submodule pointer is committed and pushed in this repo. Run `git submodule update --init` if `CV/` is empty.
+- **`defense/index.html`** is a standalone HTML page (inline CSS, no Jekyll layout) served at `/defense`. `defense/defense_instructions_obsolete/` is an archived earlier version.
+- Collections in `_config.yml`: `publications` and `talks` produce output. `teaching` and `portfolio` have `output: false`.
+- Theme templates live in `_layouts/` and `_includes/`, and styles live in `_sass/`. Many files in `_pages/`, `_posts/`, `_talks/`, `files/paper*.pdf`, and some of `images/` are leftover template examples.
