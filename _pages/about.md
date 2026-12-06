@@ -46,9 +46,9 @@ I also spent a summer working on applied robotics with Dr. Patrick Walters at th
 
 <ul class="pubc-list">
 {% assign shown = 0 %}
-{% for post in site.publications reversed %}
-  {% if shown < 4 and post.include_on_website %}
-    {% unless post.type contains "thesis" %}
+{% for pub in site.data.publications %}
+  {% if shown < 4 and pub.hidden != true %}
+    {% unless pub.type contains "thesis" %}
       {% include pub-compact.html %}
       {% assign shown = shown | plus: 1 %}
     {% endunless %}

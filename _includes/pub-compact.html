@@ -1,10 +1,12 @@
+{%- comment -%} Compact publication row for the home page. Expects `pub`. {%- endcomment -%}
 {% include base_path %}
-{% if post.arxiv != "" and post.arxiv != "N/A" %}{% assign href = post.arxiv %}{% else %}{% assign href = base_path | append: post.url %}{% endif %}
-{% assign authors = post.authors | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
+{% capture fallback %}{{ base_path }}/publications/#{{ pub.key }}{% endcapture %}
+{% assign href = pub.links.paper | default: pub.links.arxiv | default: fallback %}
+{% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
 <li class="pubc">
-  <span class="pubc__year">{{ post.year }}</span>
+  <span class="pubc__year">{{ pub.year }}</span>
   <div>
-    <a class="pubc__title" href="{{ href }}">{{ post.title }}</a>
-    <div class="pubc__meta">{{ authors }} &middot; <i>{{ post.venue }}</i></div>
+    <a class="pubc__title" href="{{ href }}">{{ pub.title }}</a>
+    <div class="pubc__meta">{{ authors }} &middot; <i>{% if pub.status == "preprint" %}Preprint{% else %}{{ pub.venue }}{% endif %}</i></div>
   </div>
 </li>

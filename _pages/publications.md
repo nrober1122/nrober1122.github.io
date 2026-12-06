@@ -3,51 +3,39 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+# Old per-paper pages (from the previous generator) redirect here.
+redirect_from:
+  - /publication/2021-1-rober2021geometric.html
+  - /publication/2021-2-rober2021three.html
+  - /publication/2022-11-martin2022reduced.html
+  - /publication/2022-12-rober20223d.html
+  - /publication/2022-6-rober2022backward.html
+  - /publication/2023-10-rober2023backward.html
+  - /publication/2023-11-rober2023hybrid.html
+  - /publication/2023-12-rober2023thesis.html
+  - /publication/2023-9-rober2023online.html
+  - /publication/2025-12-mahesh2025safe.html
+  - /publication/2025-12-rober2024constraint.html
+  - /publication/2026-12-rober2026guardian.html
 ---
 
-{% if site.author.googlescholar %}
-  You can also find my articles on [my Google Scholar profile]({{ site.author.googlescholar }}).
-{% endif %}
-
 {% include base_path %}
+{% assign pubs = site.data.publications | where_exp: "p", "p.hidden != true" %}
+{% assign preprints = pubs | where: "status", "preprint" %}
+{% assign theses = pubs | where_exp: "p", "p.type contains 'thesis'" %}
 
-{% assign show_preprints = false %}
-{% for post in site.publications reversed %}
-  {% if post.status == "in review" %}
-    {% assign show_preprints = true %}
-  {% endif %}
-{% endfor %}
+You can also find my articles on [my Google Scholar profile]({{ site.author.googlescholar }}).
 
-{% if show_preprints %}
+{% if preprints.size > 0 %}
 Pre-prints
 ======
+{% for pub in preprints %}{% include publication-single.html %}{% endfor %}
 {% endif %}
-{% for post in site.publications reversed %}
-  {% if post.status == "in review" %}
-    {% if post.include_on_website %}
-      {% include publication-single.html %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
 
 Peer-Reviewed Publications
 ======
-{% for post in site.publications reversed %}
-  {% if post.status == "published" or post.status == "to appear" or post.status == "accepted" %}
-    {% unless post.type contains "thesis" %}
-      {% if post.include_on_website %}
-        {% include publication-single.html %}
-      {% endif %}
-    {% endunless %}
-  {% endif %}
-{% endfor %}
+{% for pub in pubs %}{% unless pub.status == "preprint" or pub.type contains "thesis" %}{% include publication-single.html %}{% endunless %}{% endfor %}
 
 Theses
 ======
-{% for post in site.publications reversed %}
-  {% if post.type contains "thesis" %}
-    {% if post.include_on_website %}
-      {% include publication-single.html %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
+{% for pub in theses %}{% include publication-single.html %}{% endfor %}

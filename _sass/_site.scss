@@ -935,6 +935,87 @@ a {
   }
 }
 
+.pub__thumb.pub__thumb--empty {
+  background: var(--subtle);
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font-size: 1.6rem;
+}
+
+.pub {
+  scroll-margin-top: 5rem;
+}
+
+/* Cite toggle shares the link-chip look */
+.pub button.pub__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.25em 0.7em;
+  font-family: $mono-font;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  line-height: inherit;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  i { font-size: 0.9em; color: var(--muted); }
+
+  &:hover,
+  &[aria-expanded="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    i { color: var(--accent); }
+  }
+}
+
+.pub__bib {
+  position: relative;
+  margin-top: 0.75rem;
+
+  pre {
+    margin: 0;
+    padding: 0.9rem 4.5rem 0.9rem 1rem;
+    overflow-x: auto;
+    font-family: $mono-font;
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    background: var(--subtle);
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+  }
+
+  code {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+  }
+}
+
+.pub__copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.15em 0.6em;
+  font-family: $mono-font;
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover { color: var(--accent); border-color: var(--accent); }
+}
+
 /* ---------- News ---------- */
 
 .news ul {

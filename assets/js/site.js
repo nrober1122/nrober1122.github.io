@@ -546,6 +546,28 @@
   }
   })();
 
+  /* ---------- Publication BibTeX toggle + copy ---------- */
+  document.querySelectorAll(".pub__cite").forEach(function (btn) {
+    var bib = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!bib) return;
+    btn.addEventListener("click", function () {
+      var open = bib.hidden;
+      bib.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    var copy = bib.querySelector(".pub__copy");
+    if (copy && navigator.clipboard) {
+      copy.addEventListener("click", function () {
+        navigator.clipboard.writeText(bib.querySelector("code").textContent).then(function () {
+          copy.textContent = "copied";
+          setTimeout(function () { copy.textContent = "copy"; }, 1500);
+        });
+      });
+    } else if (copy) {
+      copy.remove();
+    }
+  });
+
   /* ---------- Card spotlight (follows cursor) ---------- */
   if (window.matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".feature__wrapper .archive__item, .pub").forEach(function (card) {

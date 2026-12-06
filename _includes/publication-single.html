@@ -1,69 +1,90 @@
+{%- comment -%}
+  One publication entry. Expects `pub` (an item from site.data.publications).
+{%- endcomment -%}
 {% include base_path %}
+{% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
+{% assign is_thesis = false %}{% if pub.type contains "thesis" %}{% assign is_thesis = true %}{% endif %}
 
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
-
-{% assign authors = post.authors | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
-{% assign authors = authors | replace: '"{o}', 'ö' %}
-{% assign authors = authors | replace: '"{u}', 'ü' %}
-
-<article class="pub">
-  <div class="pub__thumb">
-    <img src="{{ base_path }}/images/publications/{{ post.image }}" alt="" loading="lazy">
+<article class="pub" id="{{ pub.key }}">
+  <div class="pub__thumb{% unless pub.image %} pub__thumb--empty{% endunless %}">
+    {% if pub.image %}
+      <img src="{{ base_path }}/images/publications/{{ pub.image }}" alt="" loading="lazy">
+    {% else %}
+      <i class="fas {% if is_thesis %}fa-book{% else %}fa-file-alt{% endif %}" aria-hidden="true"></i>
+    {% endif %}
   </div>
 
   <div class="pub__body">
-    <h3 class="pub__title">{{ title }}</h3>
+    <h3 class="pub__title">{{ pub.title }}</h3>
     <p class="pub__authors">{{ authors }}</p>
 
     <p class="pub__venue">
-      {% if post.type contains "thesis" %}
-        {% if post.type contains "phd" %}PhD{% else %}SM{% endif %} Thesis, MIT Department of Aeronautics and Astronautics, {{ post.year }}
+      {% if is_thesis %}
+        {% if pub.type == "phdthesis" %}PhD{% else %}SM{% endif %} Thesis, {{ pub.venue }}, {{ pub.year }}
+      {% elsif pub.status == "preprint" %}
+        {{ pub.venue | remove: "arXiv preprint " }}, {{ pub.year }}
+        <span class="pub__status">Preprint</span>
       {% else %}
-        {{ post.venue }}, {{ post.year }}
-        {% if post.status == "in review" %}<span class="pub__status">In review</span>
-        {% elsif post.status == "accepted" %}<span class="pub__status">Accepted</span>
-        {% elsif post.status == "to appear" %}<span class="pub__status">To appear</span>
-        {% endif %}
+        {{ pub.venue }}, {{ pub.year }}
+        {% if pub.status %}<span class="pub__status">{{ pub.status }}</span>{% endif %}
       {% endif %}
     </p>
 
-    {% if post.awards and post.awards != "" and post.awards != "N/A" %}
+    {% if pub.awards %}
       <ul class="pub__awards">
-        {% assign awards = post.awards | split: ", " %}
-        {% for award in awards %}
+        {% for award in pub.awards %}
           <li><i class="fas fa-award" aria-hidden="true"></i> {{ award }}</li>
         {% endfor %}
       </ul>
     {% endif %}
 
     <div class="pub__links">
-      {% if post.arxiv != "" and post.arxiv != "N/A" %}
-        <a class="pub__link" href="{{ post.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
+      {% if pub.links.paper %}<a class="pub__link" href="{{ pub.links.paper }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>{% endif %}
+      {% if pub.links.arxiv %}<a class="pub__link" href="{{ pub.links.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>{% endif %}
+      {% if pub.links.code %}
+        {% if pub.links.code.first %}
+          {% for c in pub.links.code %}<a class="pub__link" href="{{ c.url }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> {{ c.label }}</a>{% endfor %}
+        {% else %}
+          <a class="pub__link" href="{{ pub.links.code }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
+        {% endif %}
       {% endif %}
+      {% if pub.links.video %}<a class="pub__link" href="{{ pub.links.video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>{% endif %}
+      {% if pub.links.website %}<a class="pub__link" href="{{ pub.links.website }}" target="_blank" rel="noopener"><i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>{% endif %}
+      <button class="pub__link pub__cite" type="button" aria-expanded="false" aria-controls="bib-{{ pub.key }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</button>
+    </div>
 
-      {% if post.links_to_code contains "," %}
-        {% assign codes = post.links_to_code | split: ", " %}
-        {% for code in codes %}
-          {% assign code_info = code | split: ": " %}
-          <a class="pub__link" href="{{ code_info.last }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> {{ code_info.first }}</a>
-        {% endfor %}
-      {% elsif post.links_to_code != "" and post.links_to_code != "N/A" %}
-        <a class="pub__link" href="{{ post.links_to_code }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
-      {% endif %}
-
-      {% if post.links_to_video != "" and post.links_to_video != "N/A" %}
-        <a class="pub__link" href="{{ post.links_to_video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>
-      {% endif %}
-
-      {% if post.links_to_website != "" and post.links_to_website != "N/A" %}
-        <a class="pub__link" href="{{ post.links_to_website }}" target="_blank" rel="noopener"><i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>
-      {% endif %}
-
-      <a class="pub__link" href="{{ base_path }}{{ post.url }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</a>
+    {%- capture bib -%}
+{%- case pub.type -%}
+{%- when "inproceedings" %}@inproceedings{{ "{" }}{{ pub.key }},
+  title     = { {{- pub.title -}} },
+  author    = { {{- pub.authors | join: " and " -}} },
+  booktitle = { {{- pub.venue -}} },
+{%- when "phdthesis" or "mastersthesis" %}@{{ pub.type }}{{ "{" }}{{ pub.key }},
+  title     = { {{- pub.title -}} },
+  author    = { {{- pub.authors | join: " and " -}} },
+  school    = { {{- pub.school | default: pub.venue -}} },
+{%- else %}@article{{ "{" }}{{ pub.key }},
+  title     = { {{- pub.title -}} },
+  author    = { {{- pub.authors | join: " and " -}} },
+  journal   = { {{- pub.venue -}} },
+{%- endcase %}
+  year      = { {{- pub.year -}} },
+{%- if pub.volume %}
+  volume    = { {{- pub.volume -}} },{% endif %}
+{%- if pub.number %}
+  number    = { {{- pub.number -}} },{% endif %}
+{%- if pub.pages %}
+  pages     = { {{- pub.pages -}} },{% endif %}
+{%- if pub.doi %}
+  doi       = { {{- pub.doi -}} },{% endif %}
+{%- assign url = pub.links.paper | default: pub.links.arxiv -%}
+{%- if url %}
+  url       = { {{- url -}} },{% endif %}
+}
+    {%- endcapture -%}
+    <div class="pub__bib" id="bib-{{ pub.key }}" hidden>
+      <button class="pub__copy" type="button">copy</button>
+      <pre><code>{{ bib | xml_escape }}</code></pre>
     </div>
   </div>
 </article>

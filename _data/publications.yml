@@ -1,0 +1,184 @@
+# Publications shown on /publications/ and in "Recent Publications" on the home page.
+#
+# Entries display in the order listed here (newest first), grouped by:
+#   status: preprint            -> "Pre-prints"
+#   type: phdthesis/mastersthesis -> "Theses"
+#   everything else             -> "Peer-Reviewed Publications"
+#
+# Fields (only key, title, authors, year, type are required):
+#   key       BibTeX key, also used as the page anchor (#key)
+#   type      BibTeX entry type: article | inproceedings | phdthesis | mastersthesis
+#   status    preprint | accepted | to appear   (omit when published)
+#   venue     journal / conference / school name as it should display
+#   volume, number, pages, doi, address   optional BibTeX details
+#   image     file in images/publications/ (omit for a placeholder)
+#   links     paper, arxiv, video, website: URLs; code: URL or list of {label, url}
+#   awards    list of strings
+#   hidden    true to keep the entry here but off the website
+
+- key: rober2026nmrcbf
+  title: "Learning-Based Measurement-Robust Control Barrier Functions for Obstacle Avoidance under State Estimation Error"
+  authors: [Nicholas Rober, Yixuan Jia, Jonathan P. How]
+  venue: "arXiv preprint arXiv:2608.20467"
+  year: 2026
+  type: article
+  status: preprint
+  links:
+    arxiv: https://arxiv.org/abs/2608.20467
+
+- key: rober2026guardian
+  title: "GUARDIAN: Safety Filtering for Systems with Perception Models Under Adversarial Attack"
+  authors: [Nicholas Rober, Alex Rose, Jonathan P. How]
+  venue: "IEEE Control Systems Letters (L-CSS)"
+  year: 2026
+  type: article
+  image: rober2026guardian.png
+  links:
+    paper: https://ieeexplore.ieee.org/abstract/document/11523525
+    arxiv: https://arxiv.org/abs/2602.06026
+
+- key: rober2026phdthesis
+  title: "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"
+  authors: [Nicholas Rober]
+  venue: "MIT Department of Aeronautics and Astronautics"
+  school: "Massachusetts Institute of Technology"
+  year: 2026
+  type: phdthesis
+  links:
+    video: https://youtu.be/5QSnSvOgDVw
+
+- key: mahesh2025safe
+  title: "Safe Autonomy for Uncrewed Surface Vehicles Using Adaptive Control and Reachability Analysis"
+  authors: [Karan Mahesh, Tyler M. Paine, Max L. Greene, Nicholas Rober, Steven Lee, Sildomar T. Monteiro, Anuradha Annaswamy, Michael R. Benjamin, Jonathan P. How]
+  venue: "IEEE Transactions on Control Systems Technology (TCST)"
+  year: 2025
+  type: article
+  image: mahesh2025safe.png
+  links:
+    arxiv: https://arxiv.org/abs/2410.01038
+
+- key: rober2024constraint
+  title: "Constraint-Aware Refinement for Safety Verification of Neural Feedback Loops"
+  authors: [Nicholas Rober, Jonathan P. How]
+  venue: "IEEE Control Systems Letters (L-CSS)"
+  year: 2025
+  type: article
+  image: rober2024carv.gif
+  links:
+    arxiv: https://arxiv.org/abs/2410.00145
+
+- key: rober2024online
+  title: "Online Data-Driven Safety Certification for Systems Subject to Unknown Disturbances"
+  authors: [Nicholas Rober, Karan Mahesh, Tyler M. Paine, Max L. Greene, Steven Lee, Sildomar T. Monteiro, Michael R. Benjamin, Jonathan P. How]
+  venue: "IEEE International Conference on Robotics and Automation (ICRA)"
+  year: 2024
+  pages: "9939--9945"
+  type: inproceedings
+  image: rober2023online.gif
+  links:
+    arxiv: https://arxiv.org/abs/2310.19256
+
+- key: rober2023thesis
+  title: "BReach-LP: a Framework for Backward Reachability Analysis of Neural Feedback Loops"
+  authors: [Nicholas Rober]
+  venue: "MIT Department of Aeronautics and Astronautics"
+  school: "Massachusetts Institute of Technology"
+  year: 2023
+  type: mastersthesis
+  image: rober2023thesis.png
+  links:
+    code: https://github.com/mit-acl/nn_robustness_analysis
+
+- key: rober2023hybrid
+  title: "A Hybrid Partitioning Strategy for Backward Reachability of Neural Feedback Loops"
+  authors: [Nicholas Rober, Michael Everett, Songan Zhang, Jonathan P. How]
+  venue: "American Control Conference (ACC)"
+  year: 2023
+  type: inproceedings
+  image: rober2023hybrid.png
+  links:
+    arxiv: https://arxiv.org/abs/2210.07918
+    code: https://github.com/mit-acl/nn_robustness_analysis
+
+- key: rober2023backward
+  title: "Backward Reachability Analysis of Neural Feedback Loops: Techniques for Linear and Nonlinear Systems"
+  authors: [Nicholas Rober, Sydney M. Katz, Chelsea Sidrane, Esen Yel, Michael Everett, Mykel J. Kochenderfer, Jonathan P. How]
+  venue: "IEEE Open Journal of Control Systems (OJ-CSYS)"
+  year: 2023
+  volume: "2"
+  pages: "108--124"
+  doi: "10.1109/OJCSYS.2023.3265901"
+  type: article
+  image: rober2023backward.png
+  links:
+    arxiv: https://arxiv.org/abs/2209.14076
+    code: https://github.com/mit-acl/nn_robustness_analysis
+
+- key: rober2022backward
+  title: "Backward Reachability Analysis of Neural Feedback Loops"
+  authors: [Nicholas Rober, Michael Everett, Jonathan P. How]
+  venue: "IEEE Conference on Decision and Control (CDC)"
+  year: 2022
+  pages: "2897--2904"
+  address: "Cancun, Mexico"
+  type: inproceedings
+  image: rober2022backward.png
+  awards:
+    - "Winner: IEEE Aerospace Controls Technical Committee 2023 Outstanding Student Paper Award"
+    - "Runner-Up: Best Paper Award (WFVML 2022)"
+  notes: "Also presented at the 1st Workshop on Formal Verification of Machine Learning, ICML 2022."
+  links:
+    arxiv: https://arxiv.org/abs/2204.08319
+    code: https://github.com/mit-acl/nn_robustness_analysis
+
+- key: rober20223d
+  title: "3D Path Following and L1 Adaptive Control for Underwater Vehicles"
+  authors: [Nicholas Rober, Maxwell Hammond, Venanzio Cichella, J. Ezequiel Martin, Pablo Carrica]
+  venue: "Ocean Engineering"
+  year: 2022
+  volume: "253"
+  pages: "110971"
+  doi: "10.1016/j.oceaneng.2022.110971"
+  type: article
+  image: rober20223d.png
+  links:
+    paper: https://www.sciencedirect.com/science/article/abs/pii/S0029801822003997
+    code: https://github.com/caslabuiowa/IowaBB2model
+
+- key: martin2022reduced
+  title: "Reduced Order Model of a Generic Submarine for Maneuvering Near the Surface"
+  authors: [J. Ezequiel Martin, Maxwell Hammond, Nicholas Rober, Yakin Kim, Venanzio Cichella, Pablo Carrica]
+  venue: "arXiv preprint arXiv:2212.09821"
+  year: 2022
+  type: article
+  hidden: true
+  links:
+    arxiv: https://arxiv.org/abs/2212.09821
+
+- key: rober2021three
+  title: "Three-Dimensional Path-Following Control for an Underwater Vehicle"
+  authors: [Nicholas Rober, Venanzio Cichella, J. Ezequiel Martin, Yakin Kim, Pablo Carrica]
+  venue: "Journal of Guidance, Control, and Dynamics"
+  year: 2021
+  volume: "44"
+  number: "7"
+  pages: "1345--1355"
+  doi: "10.2514/1.G005503"
+  type: article
+  image: rober2021three.png
+  links:
+    paper: https://arc.aiaa.org/doi/abs/10.2514/1.G005503
+    code: https://github.com/caslabuiowa/IowaBB2model
+
+- key: rober2021geometric
+  title: "Geometric Path Following of Underwater Vehicles"
+  authors: [Nicholas Rober, Venanzio Cichella]
+  venue: "AIAA SciTech Forum"
+  year: 2021
+  pages: "1678"
+  doi: "10.2514/6.2021-1678"
+  type: inproceedings
+  image: rober2021geometric.png
+  links:
+    paper: https://arc.aiaa.org/doi/abs/10.2514/6.2021-1678
+    code: https://github.com/caslabuiowa/IowaBB2model

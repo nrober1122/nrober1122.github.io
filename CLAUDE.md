@@ -16,21 +16,13 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml   # local override
 
 `_config.yml` is not reloaded by `jekyll serve`. Restart the server after editing it.
 
-Regenerate publications (pulls the Google Sheet, so it needs network access and pandas):
-```bash
-cd markdown_generator && python publications.py
-```
-
 `npm run build:js` re-minifies `assets/js/main.min.js`. You only need it after editing the theme JS.
 
 ## Architecture / content flow
 
 - **Home page** is `_pages/about.md` (permalink `/`). Its front matter `research_themes` (icon key, title, text) drives the research-theme cards rendered by `_includes/research-themes.html`, whose inline SVG icons are chosen by key, and recent news is edited inline there. Older news items move to `_pages/archived-news.md`.
 - **Navigation** is defined in `_data/navigation.yml`. Site-wide author and sidebar info lives in `_config.yml` under `author:`.
-- **Publications are generated, not hand-edited.** `markdown_generator/publications.py` downloads the source Google Sheet as TSV and caches it as `markdown_generator/nrober_bib.tsv`. It then **deletes every `_publications/*.md`**, rewrites one file per row (front matter + bibtex), and writes the combined `nrober.bib` at the repo root. Manual edits to `_publications/` are overwritten on the next run, so change the spreadsheet instead.
-  - `_pages/publications.md` groups entries by the front-matter `status` field ("in review" → Pre-prints; "published"/"accepted"/"to appear" → Peer-Reviewed; `type` containing "thesis" → Theses) and filters on `include_on_website`.
-  - Each entry is rendered by `_includes/publication-single.html`. The thumbnail comes from `images/publications/<image>`, and the link buttons come from the `links_to_*` / `arxiv` / `official_link` fields.
-  - Ordering quirk (from the README): sorting uses the generated filename/date, and months come out reversed, so the spreadsheet's month numbers sometimes need adjusting to get the right display order.
+- **Publications live in `_data/publications.yml`** (one entry per paper; the header comment documents the fields). Entries display in file order (newest first). `_pages/publications.md` groups them: `status: preprint` → Pre-prints, `type` containing "thesis" → Theses, everything else → Peer-Reviewed; `hidden: true` keeps an entry off the site. Each entry renders through `_includes/publication-single.html`, which also builds the BibTeX shown by the "Cite" toggle. The home page's Recent Publications uses the first four non-thesis entries via `_includes/pub-compact.html`. Thumbnails come from `images/publications/<image>`; a missing image gets an icon placeholder. Old `/publication/*.html` URLs redirect to `/publications/` via `redirect_from`. The CV's `CV/pubs.bib` is maintained separately by hand.
 - **CV** is a git submodule at `CV/` (`git@github.com:nrober1122/CV.git`). `_pages/cv.html` embeds `CV/cv.pdf` in an iframe. CV changes must be committed and pushed in the CV repo first; then the submodule pointer is committed and pushed in this repo. Run `git submodule update --init` if `CV/` is empty.
 - **`defense/index.html`** is a standalone HTML page (inline CSS, no Jekyll layout) served at `/defense`. `defense/defense_instructions_obsolete/` is an archived earlier version.
 - Collections in `_config.yml`: `publications` and `talks` produce output. `teaching` and `portfolio` have `output: false`.
