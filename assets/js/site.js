@@ -44,7 +44,7 @@
 
   /* ---------- Scroll reveal ---------- */
   if ("IntersectionObserver" in window && !reduceMotion) {
-    var items = document.querySelectorAll(".pub, .feature__item, .pubc, .news li");
+    var items = document.querySelectorAll(".pub, .feature__item, .theme, .pubc, .news li");
     if (items.length) {
       document.documentElement.classList.add("reveal-ready");
       var io = new IntersectionObserver(function (entries) {

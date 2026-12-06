@@ -16,19 +16,16 @@ hero:
     - "neural feedback loops."
     - "autonomy under uncertainty."
   role: "Postdoctoral Researcher &middot; University of Pennsylvania"
-homepage_feature_row:
-  - image_path: publications/rober2026guardian.png
-    title: "Safety Filtering against Adversarial Attacks"
-    venue: "L-CSS 2026"
-    url: "https://arxiv.org/abs/2602.06026"
-  - image_path: publications/rober2024carv.gif
-    title: "Refinement Algorithms for Safety Certification"
-    venue: "L-CSS 2025"
-    url: "https://arxiv.org/abs/2410.00145"
-  - image_path: publications/rober2022backward.png
-    title: "Backward Reachability for Neural Feedback Loops"
-    venue: "CDC 2022 &middot; Outstanding Student Paper"
-    url: "https://ieeexplore.ieee.org/abstract/document/9992847"
+research_themes:
+  - icon: redteam
+    title: "Safety for LLM-enabled robots"
+    text: "Red-teaming robots that plan and act with large language models to expose failures before deployment."
+  - icon: reach
+    title: "Reachability analysis"
+    text: "Certifying the safety of closed-loop systems with neural network controllers and learned perception."
+  - icon: filter
+    title: "Safety filtering"
+    text: "Minimally correcting learned policies at runtime to keep systems safe, even under perception errors and adversarial attacks."
 ---
 
 ## Research
@@ -43,7 +40,7 @@ I received my PhD in 2026 and my SM in 2023 from [MIT's Department of Aeronautic
 Before that, I earned my Bachelor's degree in Mechanical Engineering from the [University of Iowa](https://me.engineering.uiowa.edu/) in 2020, where I studied geometric and adaptive control with Professor [Venanzio Cichella](https://engineering.uiowa.edu/directory/venanzio-cichella) in the [Cooperative Autonomous Systems Lab](https://cichella.lab.uiowa.edu/).
 I also spent a summer working on applied robotics with Dr. Patrick Walters at the [Naval Surface Warfare Center Panama City Division](https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Panama-City/).
 
-{% include homepage_feature_row %}
+{% include research-themes.html %}
 
 ## Recent Publications
 
@@ -65,7 +62,7 @@ I also spent a summer working on applied robotics with Dr. Patrick Walters at th
 
 <div class="news" markdown="1">
 
-- <span class="news__date">Fall 2026</span> I joined the University of Pennsylvania as a postdoctoral researcher in the GRASP Lab, working with Professor George Pappas on safety and red-teaming for LLM-enabled robots.
+- <span class="news__date">September 2026</span> I joined the University of Pennsylvania as a postdoctoral researcher in the GRASP Lab, working with Professor George Pappas on safety and red-teaming for LLM-enabled robots.
 - <span class="news__date">July 2026</span> I successfully defended my PhD thesis, entitled "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"! Watch my defense here: [Defense Video](https://nrober1122.github.io/defense)
 - <span class="news__date">May 2026</span> Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
 to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS and will be presented at CDC in December.

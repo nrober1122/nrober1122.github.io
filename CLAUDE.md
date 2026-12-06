@@ -25,7 +25,7 @@ cd markdown_generator && python publications.py
 
 ## Architecture / content flow
 
-- **Home page** is `_pages/about.md` (permalink `/`). Its front matter `homepage_feature_row` drives the featured-research images, and recent news is edited inline there. Older news items move to `_pages/archived-news.md`.
+- **Home page** is `_pages/about.md` (permalink `/`). Its front matter `research_themes` (icon key, title, text) drives the research-theme cards rendered by `_includes/research-themes.html`, whose inline SVG icons are chosen by key, and recent news is edited inline there. Older news items move to `_pages/archived-news.md`.
 - **Navigation** is defined in `_data/navigation.yml`. Site-wide author and sidebar info lives in `_config.yml` under `author:`.
 - **Publications are generated, not hand-edited.** `markdown_generator/publications.py` downloads the source Google Sheet as TSV and caches it as `markdown_generator/nrober_bib.tsv`. It then **deletes every `_publications/*.md`**, rewrites one file per row (front matter + bibtex), and writes the combined `nrober.bib` at the repo root. Manual edits to `_publications/` are overwritten on the next run, so change the spreadsheet instead.
   - `_pages/publications.md` groups entries by the front-matter `status` field ("in review" → Pre-prints; "published"/"accepted"/"to appear" → Peer-Reviewed; `type` containing "thesis" → Theses) and filters on `include_on_website`.
