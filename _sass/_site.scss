@@ -9,13 +9,84 @@
 $wrap: 880px;
 $radius: 10px;
 $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-$shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
+$shadow: var(--shadow);
+
+
+/* ---------- Theme tokens (light default, dark via system or toggle) ---------- */
+
+@mixin dark-tokens {
+  color-scheme: dark;
+  --ink: #e6edf3;
+  --ink-soft: #b3bdc8;
+  --muted: #8591a0;
+  --hair: #232b35;
+  --hair-strong: #33404d;
+  --faint: #3b4757;
+  --paper: #0b0f14;
+  --subtle: #10161d;
+  --accent: #2dd4bf;
+  --accent-rgb: 45, 212, 191;
+  --accent-hover: #5eead4;
+  --accent-bright: #34d399;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --topbar-bg: rgba(11, 15, 20, 0.82);
+  --chip-bg: rgba(16, 22, 29, 0.85);
+  --thumb-bg: #f3f5f7;
+  --award: #fbbf24;
+  --award-icon: #f59e0b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --portrait-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+}
+
+:root {
+  color-scheme: light;
+  --ink: #{$ink};
+  --ink-soft: #{$ink-soft};
+  --muted: #{$muted};
+  --hair: #{$hair};
+  --hair-strong: #{darken($hair, 8%)};
+  --faint: #cbd5e1;
+  --paper: #{$paper};
+  --subtle: #{$subtle};
+  --accent: #{$accent};
+  --accent-rgb: #{red($accent)}, #{green($accent)}, #{blue($accent)};
+  --accent-hover: #{$link-color-hover};
+  --accent-bright: #{$accent-bright};
+  --accent-soft: #{$accent-soft};
+  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --chip-bg: rgba(255, 255, 255, 0.8);
+  --thumb-bg: #fff;
+  --award: #92400e;
+  --award-icon: #b45309;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.06);
+  --portrait-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.25);
+}
+
+/* Explicit choice from the toggle (set before paint by the head script). */
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+/* No-JS fallback: follow the system unless light was chosen explicitly. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-tokens;
+  }
+}
+
+/* Dim white figure thumbnails slightly in dark mode. */
+:root[data-theme="dark"] {
+  .pub__thumb img,
+  .archive__item-teaser img {
+    filter: brightness(0.92);
+  }
+}
 
 /* ---------- Base ---------- */
 
 html {
   font-size: 16px;
-  background: $paper;
+  background: var(--paper);
   scroll-padding-top: 80px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -30,17 +101,17 @@ body {
   font-family: $body-font;
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: $ink;
-  background: $paper;
+  color: var(--ink);
+  background: var(--paper);
   font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
-  background: $accent-soft;
+  background: var(--accent-soft);
 }
 
 :focus-visible {
-  outline: 2px solid $accent;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -71,20 +142,20 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: $display-font;
   font-weight: 600;
-  color: $ink;
+  color: var(--ink);
   letter-spacing: -0.01em;
 }
 
 a {
-  color: $accent;
+  color: var(--accent);
   text-decoration: none;
 
   &:hover {
-    color: $link-color-hover;
+    color: var(--accent-hover);
   }
 
   &:visited {
-    color: $accent;
+    color: var(--accent);
   }
 }
 
@@ -94,10 +165,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--topbar-bg);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid $hair;
+  border-bottom: 1px solid var(--hair);
 }
 
 .topbar__inner {
@@ -116,7 +187,7 @@ a {
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  color: $ink !important;
+  color: var(--ink) !important;
 }
 
 .topbar__nav {
@@ -137,7 +208,7 @@ a {
     font-weight: 500;
     text-transform: lowercase;
     white-space: nowrap;
-    color: $ink-soft !important;
+    color: var(--ink-soft) !important;
     transition: color 0.15s ease;
 
     &::after {
@@ -147,7 +218,7 @@ a {
       right: 0;
       bottom: 0;
       height: 1.5px;
-      background: $accent;
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.25s $ease;
@@ -155,13 +226,76 @@ a {
 
     &:hover,
     &.is-current {
-      color: $ink !important;
+      color: var(--ink) !important;
     }
 
     &:hover::after,
     &.is-current::after {
       transform: scaleX(1);
     }
+  }
+}
+
+.topbar__nav {
+  margin-left: auto;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.3s $ease;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:active {
+    transform: rotate(-20deg);
+  }
+
+  i {
+    grid-area: 1 / 1;
+  }
+
+  .theme-toggle__sun {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  .theme-toggle__moon {
+    display: none;
+  }
+
+  .theme-toggle__sun {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar__inner {
+    position: relative;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 0.6rem;
+    right: 1.25rem;
+  }
+
+  .topbar__nav {
+    margin-left: 0;
   }
 }
 
@@ -187,17 +321,15 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid $hair;
-  background: linear-gradient(180deg, $paper 0%, $subtle 100%);
+  border-bottom: 1px solid var(--hair);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--subtle) 100%);
 }
 
-.hero__field {
+.hero__sim {
   position: absolute;
   inset: 0;
   display: block;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 70% 50%, #000 30%, transparent 80%);
-  mask-image: radial-gradient(ellipse 80% 90% at 70% 50%, #000 30%, transparent 80%);
 }
 
 .hero__inner {
@@ -231,16 +363,16 @@ a {
   padding: 0.3rem 0.75rem 0.3rem 0.6rem;
   font-family: $mono-font;
   font-size: 0.78rem;
-  color: $ink-soft;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid $hair;
+  color: var(--ink-soft);
+  background: var(--chip-bg);
+  border: 1px solid var(--hair);
   border-radius: 999px;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
 .hero__sep {
-  color: #cbd5e1;
+  color: var(--faint);
 }
 
 .hero__clock {
@@ -252,14 +384,14 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: $accent-bright;
+  background: var(--accent-bright);
 
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: $accent-bright;
+    background: var(--accent-bright);
     animation: pulse 2.4s ease-out infinite;
   }
 }
@@ -282,13 +414,13 @@ a {
   margin: 0 0 0.5rem;
   font-size: clamp(1.1rem, 2.6vw, 1.35rem);
   line-height: 1.35;
-  color: $ink-soft;
+  color: var(--ink-soft);
 }
 
 .hero__typed {
   font-family: $mono-font;
   font-size: 0.92em;
-  color: $accent;
+  color: var(--accent);
 }
 
 .hero__caret {
@@ -297,7 +429,7 @@ a {
   height: 1.1em;
   margin-left: 2px;
   vertical-align: -0.18em;
-  background: $accent;
+  background: var(--accent);
   opacity: 0.8;
   animation: caret 1.05s steps(1) infinite;
 }
@@ -309,7 +441,7 @@ a {
 .hero__role {
   margin: 0 0 1.75rem;
   font-size: 0.95rem;
-  color: $muted;
+  color: var(--muted);
 }
 
 .hero__links {
@@ -330,24 +462,24 @@ a {
   font-family: $mono-font;
   font-size: 0.8rem;
   font-weight: 500;
-  color: $ink !important;
-  background: $paper;
-  border: 1px solid $hair;
+  color: var(--ink) !important;
+  background: var(--paper);
+  border: 1px solid var(--hair);
   border-radius: 7px;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 
   i {
     font-size: 0.95em;
-    color: $muted;
+    color: var(--muted);
     transition: color 0.15s ease;
   }
 
   &:hover {
-    border-color: $accent;
+    border-color: var(--accent);
     transform: translateY(-1px);
 
     i {
-      color: $accent;
+      color: var(--accent);
     }
   }
 }
@@ -362,8 +494,8 @@ a {
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 18px;
-    border: 1px solid $hair;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.25);
+    border: 1px solid var(--hair);
+    box-shadow: var(--portrait-shadow);
   }
 }
 
@@ -377,7 +509,7 @@ a {
   p a,
   li a {
     text-decoration: underline;
-    text-decoration-color: rgba($accent, 0.35);
+    text-decoration-color: rgba(var(--accent-rgb), 0.35);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: text-decoration-color 0.15s ease, color 0.15s ease;
@@ -401,7 +533,7 @@ a {
   hr {
     margin: 2.5rem 0;
     border: 0;
-    border-top: 1px solid $hair;
+    border-top: 1px solid var(--hair);
   }
 
   img {
@@ -427,12 +559,12 @@ a {
       font-family: $mono-font;
       font-size: 0.72em;
       font-weight: 400;
-      color: #cbd5e1;
+      color: var(--faint);
       transition: color 0.2s ease;
     }
 
     &:hover::before {
-      color: $accent;
+      color: var(--accent);
     }
   }
 }
@@ -465,7 +597,7 @@ a {
 .page-head {
   margin-bottom: 2.25rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid $hair;
+  border-bottom: 1px solid var(--hair);
 }
 
 .page-head__title {
@@ -478,7 +610,7 @@ a {
 
 .page-head__meta {
   margin: 0.6rem 0 0;
-  color: $muted;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
@@ -516,8 +648,8 @@ a {
   .archive__item {
     height: 100%;
     overflow: hidden;
-    background: $paper;
-    border: 1px solid $hair;
+    background: var(--paper);
+    border: 1px solid var(--hair);
     border-radius: $radius;
     transition: transform 0.25s $ease, box-shadow 0.25s $ease, border-color 0.25s ease;
   }
@@ -532,14 +664,14 @@ a {
   .feature__item:hover .archive__item {
     transform: translateY(-2px);
     box-shadow: $shadow;
-    border-color: darken($hair, 8%);
+    border-color: var(--hair-strong);
   }
 
   .archive__item-teaser {
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: #fff;
-    border-bottom: 1px solid $hair;
+    background: var(--thumb-bg);
+    border-bottom: 1px solid var(--hair);
 
     img {
       width: 100%;
@@ -564,7 +696,7 @@ a {
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.3;
-    color: $ink;
+    color: var(--ink);
     text-decoration: none;
   }
 
@@ -574,7 +706,7 @@ a {
     font-family: $mono-font;
     font-size: 0.72rem;
     font-weight: 500;
-    color: $muted;
+    color: var(--muted);
   }
 }
 
@@ -587,7 +719,7 @@ a {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba($accent, 0.07), transparent 70%);
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.07), transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
@@ -610,10 +742,10 @@ a {
   grid-template-columns: 3.5rem minmax(0, 1fr);
   gap: 1rem;
   padding: 0.9rem 0;
-  border-bottom: 1px solid $hair;
+  border-bottom: 1px solid var(--hair);
 
   &:first-child {
-    border-top: 1px solid $hair;
+    border-top: 1px solid var(--hair);
   }
 }
 
@@ -623,7 +755,7 @@ a {
   font-size: 0.8rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: $muted;
+  color: var(--muted);
 }
 
 .prose a.pubc__title {
@@ -631,11 +763,11 @@ a {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
-  color: $ink;
+  color: var(--ink);
   text-decoration: none;
 
   &:hover {
-    color: $accent;
+    color: var(--accent);
   }
 }
 
@@ -643,7 +775,7 @@ a {
   margin-top: 0.2rem;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: $muted;
+  color: var(--muted);
 }
 
 /* ---------- Publications page ---------- */
@@ -656,7 +788,7 @@ a {
   gap: 1.5rem;
   align-items: start;
   padding: 1.5rem 0;
-  border-bottom: 1px solid $hair;
+  border-bottom: 1px solid var(--hair);
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
@@ -671,9 +803,9 @@ a {
 .pub__thumb {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid $hair;
+  border: 1px solid var(--hair);
   border-radius: 8px;
-  background: #fff;
+  background: var(--thumb-bg);
 
   img {
     display: block;
@@ -695,7 +827,7 @@ a {
   right: -1rem;
   border-radius: 12px;
   pointer-events: none;
-  background: radial-gradient(320px circle at calc(var(--mx, 50%) + 1rem) var(--my, 50%), rgba($accent, 0.06), transparent 70%);
+  background: radial-gradient(320px circle at calc(var(--mx, 50%) + 1rem) var(--my, 50%), rgba(var(--accent-rgb), 0.06), transparent 70%);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -720,7 +852,7 @@ a {
   margin: 0 0 0.2rem;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: $muted;
+  color: var(--muted);
 }
 
 .pub .pub__venue {
@@ -729,7 +861,7 @@ a {
 
 .pub__me {
   font-weight: 600;
-  color: $ink;
+  color: var(--ink);
 }
 
 .pub__status {
@@ -741,8 +873,8 @@ a {
   text-transform: lowercase;
   font-style: normal;
   font-weight: 500;
-  color: $accent;
-  background: $accent-soft;
+  color: var(--accent);
+  background: var(--accent-soft);
   border-radius: 999px;
 }
 
@@ -756,12 +888,12 @@ a {
     font-size: 0.85rem;
     font-weight: 500;
     line-height: 1.4;
-    color: #92400e;
+    color: var(--award);
   }
 
   i {
     margin-right: 0.35em;
-    color: #b45309;
+    color: var(--award-icon);
   }
 }
 
@@ -781,24 +913,24 @@ a {
   font-size: 0.74rem;
   text-transform: lowercase;
   font-weight: 500;
-  color: $ink-soft;
+  color: var(--ink-soft);
   text-decoration: none;
-  background: $paper;
-  border: 1px solid $hair;
+  background: var(--paper);
+  border: 1px solid var(--hair);
   border-radius: 6px;
   transition: border-color 0.15s ease, color 0.15s ease;
 
   i {
     font-size: 0.9em;
-    color: $muted;
+    color: var(--muted);
   }
 
   &:hover {
-    color: $accent;
-    border-color: $accent;
+    color: var(--accent);
+    border-color: var(--accent);
 
     i {
-      color: $accent;
+      color: var(--accent);
     }
   }
 }
@@ -815,10 +947,10 @@ a {
   position: relative;
   margin: 0;
   padding: 0.85rem 0 0.85rem 8.5rem;
-  border-bottom: 1px solid $hair;
+  border-bottom: 1px solid var(--hair);
 
   &:first-child {
-    border-top: 1px solid $hair;
+    border-top: 1px solid var(--hair);
   }
 
   .news__date {
@@ -843,7 +975,7 @@ a {
   font-size: 0.78rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: $muted;
+  color: var(--muted);
 }
 
 /* ---------- Misc pages ---------- */
@@ -852,14 +984,14 @@ a {
   display: block;
   width: 100%;
   height: 85vh;
-  border: 1px solid $hair;
+  border: 1px solid var(--hair);
   border-radius: $radius;
 }
 
 code {
-  background: $subtle;
-  border-color: $hair;
-  color: $ink;
+  background: var(--subtle);
+  border-color: var(--hair);
+  color: var(--ink);
 }
 
 div.highlighter-rouge,
@@ -875,9 +1007,9 @@ figure.highlight code {
 }
 
 .btn {
-  color: $ink !important;
-  background: $paper !important;
-  border: 1px solid $hair !important;
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+  border: 1px solid var(--hair) !important;
   border-radius: 6px;
 }
 
@@ -886,10 +1018,10 @@ figure.highlight code {
 .site-footer {
   margin-top: 3rem;
   padding: 2.25rem 0 2.5rem;
-  border-top: 1px solid $hair;
-  background: $subtle;
+  border-top: 1px solid var(--hair);
+  background: var(--subtle);
   font-size: 0.9rem;
-  color: $muted;
+  color: var(--muted);
 }
 
 .site-footer__inner {
@@ -903,7 +1035,7 @@ figure.highlight code {
   font-family: $display-font;
   font-size: 1.05rem;
   font-weight: 600;
-  color: $ink;
+  color: var(--ink);
 }
 
 .site-footer__links {
@@ -915,10 +1047,10 @@ figure.highlight code {
   list-style: none;
 
   a {
-    color: $ink-soft !important;
+    color: var(--ink-soft) !important;
 
     &:hover {
-      color: $accent !important;
+      color: var(--accent) !important;
     }
   }
 }
