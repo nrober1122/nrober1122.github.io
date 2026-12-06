@@ -29,7 +29,8 @@ $calisto                    : "Calisto MT", serif;
 $garamond                   : Garamond, serif;
 
 $body-font                  : "Inter", $sans-serif;
-$display-font               : "Source Serif 4", Georgia, serif;
+$display-font               : "Inter", $sans-serif;
+$mono-font                  : "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
 $global-font-family         : $body-font;
 $header-font-family         : $display-font;
@@ -65,8 +66,9 @@ $muted                      : #64748b;
 $hair                       : #e5e7eb;
 $paper                      : #ffffff;
 $subtle                     : #f8fafc;
-$accent                     : #1d4ed8;
-$accent-soft                : #dbeafe;
+$accent                     : #0f766e;
+$accent-bright              : #10b981;
+$accent-soft                : #ccfbf1;
 
 $body-color                 : $paper;
 $background-color           : $paper;
@@ -106,7 +108,7 @@ $xing-color                 : #006567;
 
 /* links */
 $link-color                 : $info-color;
-$link-color-hover           : #1e3a8a;
+$link-color-hover           : #115e59;
 $link-color-visited         : $info-color;
 $masthead-link-color        : $ink-soft;
 $masthead-link-color-hover  : $ink;

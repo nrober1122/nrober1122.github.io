@@ -7,9 +7,14 @@ redirect_from:
   - /about/
   - /about.html
 hero:
-  eyebrow: "MIT AeroAstro &middot; Aerospace Controls Lab"
-  summary: "I develop safety guarantees for robots that rely on learned perception and control, using reachability analysis to certify how they will behave."
-  caption: "Reachable sets of a closed-loop system grow with uncertainty along its trajectory. Certifying safety means showing they never intersect the obstacle 𝒪 before reaching the goal 𝒢."
+  location: "Cambridge, MA"
+  prefix: "Safety guarantees for"
+  rotate:
+    - "learning-enabled robots."
+    - "neural feedback loops."
+    - "perception-based control."
+    - "autonomy under uncertainty."
+  role: "MIT AeroAstro &middot; Aerospace Controls Lab"
 homepage_feature_row:
   - image_path: publications/rober2026guardian.png
     title: "Safety Filtering against Adversarial Attacks"

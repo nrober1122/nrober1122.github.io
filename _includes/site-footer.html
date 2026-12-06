@@ -14,5 +14,8 @@
       {% if author.orcid %}<li><a href="{{ author.orcid }}">ORCID</a></li>{% endif %}
     </ul>
   </div>
-  <div class="wrap site-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.name }}</div>
+  <div class="wrap site-footer__copy">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }}</span>
+    <span>last build {{ site.time | date: '%Y-%m-%d' }} &middot; jekyll</span>
+  </div>
 </footer>
