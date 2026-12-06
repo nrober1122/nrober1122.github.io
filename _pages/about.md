@@ -7,14 +7,15 @@ redirect_from:
   - /about/
   - /about.html
 hero:
-  location: "Cambridge, MA"
-  prefix: "Safety guarantees for"
+  location: "Philadelphia, PA"
+  prefix: "Safety assurances for"
   rotate:
     - "learning-enabled robots."
-    - "neural feedback loops."
     - "perception-based control."
+    - "LLM-enabled robots."
+    - "neural feedback loops."
     - "autonomy under uncertainty."
-  role: "MIT AeroAstro &middot; Aerospace Controls Lab"
+  role: "Postdoctoral Researcher &middot; University of Pennsylvania"
 homepage_feature_row:
   - image_path: publications/rober2026guardian.png
     title: "Safety Filtering against Adversarial Attacks"
@@ -32,15 +33,15 @@ homepage_feature_row:
 
 ## Research
 
-I am currently a PhD student in [MIT's Department of Aeronautics and Astronautics](https://aeroastro.mit.edu/) working in the [Aerospace Controls Lab](https://acl.mit.edu/) with Professor Jonathan How. 
-I got my SM degree from MIT in 2023 and my Bachelor's degree in Mechanical Engineering from the [University of Iowa](https://me.engineering.uiowa.edu/) in 2021.
+I am a postdoctoral researcher in the [School of Engineering and Applied Science](https://www.seas.upenn.edu/) at the University of Pennsylvania, working with Professor [George Pappas](https://www.seas.upenn.edu/~pappasg/) as part of the [GRASP Lab](https://www.grasp.upenn.edu/).
+My research seeks to improve **safety** in robotics by studying the intersection of machine learning and control theory.
+At Penn, I focus on safety of robots that use large language models for planning and decision-making, which includes **red-teaming** methods that expose failures before these systems are deployed.
+During my PhD, I used **reachability analysis** to develop methods for certifying safety and synthesizing safety filters for closed-loop systems that use learned components for perception and/or control.
+The ultimate goal of my work is to develop autonomous systems capable of operating safely in uncertain and dynamic environments, such as those shared with humans or other autonomous agents.
 
-My research seeks to improve **safety** in robotics applications by studying the intersection of deep learning and control theory.
-Specifically, I am exploring the use of **reachability analysis** for certification and synthesis of closed-loop systems that use learned components for perception and/or control.
-The goal of my work is to develop autonomous systems capable of operating safely in uncertain and dynamic environments, such as those shared with humans or other autonomous agents.
-
-Prior to my arrival at MIT, I studied both geometric and adaptive control with Professor Venanzio Cichella in the University of Iowa's [Cooperative Autonomous Systems Lab](https://cichella.lab.uiowa.edu/).
-I also spent a summer working on applied robotics with Dr. Patrick Walters at the [Naval Surface Warefare Center Panama City Division](https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Panama-City/).
+I received my PhD in 2026 and my SM in 2023 from [MIT's Department of Aeronautics and Astronautics](https://aeroastro.mit.edu/), where I worked in the [Aerospace Controls Lab](https://acl.mit.edu/) with Professor [Jonathan How](https://www.mit.edu/~jhow/).
+Before that, I earned my Bachelor's degree in Mechanical Engineering from the [University of Iowa](https://me.engineering.uiowa.edu/) in 2020, where I studied geometric and adaptive control with Professor [Venanzio Cichella](https://engineering.uiowa.edu/directory/venanzio-cichella) in the [Cooperative Autonomous Systems Lab](https://cichella.lab.uiowa.edu/).
+I also spent a summer working on applied robotics with Dr. Patrick Walters at the [Naval Surface Warfare Center Panama City Division](https://www.navsea.navy.mil/Home/Warfare-Centers/NSWC-Panama-City/).
 
 {% include homepage_feature_row %}
 
@@ -64,6 +65,7 @@ I also spent a summer working on applied robotics with Dr. Patrick Walters at th
 
 <div class="news" markdown="1">
 
+- <span class="news__date">Fall 2026</span> I joined the University of Pennsylvania as a postdoctoral researcher in the GRASP Lab, working with Professor George Pappas on safety and red-teaming for LLM-enabled robots.
 - <span class="news__date">July 2026</span> I successfully defended my PhD thesis, entitled "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"! Watch my defense here: [Defense Video](https://nrober1122.github.io/defense)
 - <span class="news__date">May 2026</span> Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
 to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS and will be presented at CDC in December.
@@ -74,8 +76,8 @@ to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS
 
 ## Beyond Research
 
-I'm also a fellow in the [AeroAstro Communications Lab](https://mitcommlab.mit.edu/aeroastro/). 
-As a CommLab fellow, I help develop online resources and work with peers in one-on-one coaching sessions to help build technical communication skills within our department.
+During my PhD, I was a fellow in the [MIT AeroAstro Communications Lab](https://mitcommlab.mit.edu/aeroastro/).
+As a CommLab fellow, I helped develop online resources and worked with peers in one-on-one coaching sessions to build technical communication skills within the department.
 
 <!---
 A data-driven personal website

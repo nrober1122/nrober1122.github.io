@@ -4,7 +4,7 @@
   <div class="wrap site-footer__inner">
     <div>
       <div class="site-footer__name">{{ site.name }}</div>
-      <div class="site-footer__meta">{{ author.employer }} &middot; Aerospace Controls Lab</div>
+      <div class="site-footer__meta">{{ author.bio }} &middot; {{ author.employer }}</div>
     </div>
     <ul class="site-footer__links">
       {% if author.email %}<li><a href="mailto:{{ author.email }}">Email</a></li>{% endif %}

@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Nicholas Rober"
 title_separator          : "-"
 name                     : &name "Nicholas Rober"
-description              : &description "PhD Student at MIT"
+description              : &description "Postdoctoral Researcher at the University of Pennsylvania"
 url                      : https://nrober1122.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "nrober1122/nrober1122.github.io"
@@ -82,13 +82,13 @@ analytics:
 author:
   name             : "Nicholas Rober"
   avatar           : "nicholas_rober_cropped.png"
-  bio              : "PhD Student"
+  bio              : "Postdoctoral Researcher"
   pronouns         : "he/him"
   location         : 
-  employer         : "MIT"
+  employer         : "University of Pennsylvania"
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=TLla40cAAAAJ&hl=en"
-  email            : "nrober@mit.edu"
+  email            : "narober@engineering.upenn.edu"
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
