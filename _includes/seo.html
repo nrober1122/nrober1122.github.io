@@ -25,6 +25,10 @@
   {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
 
+{% if seo_description %}
+  <meta name="description" content="{{ seo_description }}">
+{% endif %}
+
 {% assign seo_author = page.author | default: page.author[0] | default: site.author[0] %}
 {% if seo_author %}
   {% if seo_author.twitter %}
@@ -87,6 +91,9 @@
   <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif page.header.overlay_image %}
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+{% elsif site.og_image %}
+  <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: seo_url }}">
+  <meta property="og:image:alt" content="Portrait of {{ site.name }}">
 {% endif %}
 
 {% if page.date %}
@@ -101,18 +108,36 @@
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if site.og_image %}
+{% comment %} Home page: tell search engines this is a person's profile, with the portrait as its image. {% endcomment %}
+{% if page.url == "/" %}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
-      "@type": "Organization",
-      "url": {{ seo_url | jsonify }},
-      "logo": {{ site.og_image | prepend: "/images/" | prepend: base_path | jsonify }}
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": {{ seo_url | append: "/" | jsonify }},
+      "mainEntity": {
+        "@type": "Person",
+        "name": {{ site.name | jsonify }},
+        "description": {{ site.description | jsonify }},
+        "url": {{ seo_url | append: "/" | jsonify }}{% if site.og_image %},
+        "image": {{ site.og_image | prepend: "/images/" | prepend: seo_url | jsonify }}{% endif %},
+        "jobTitle": "Postdoctoral Researcher",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Pennsylvania" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology" },
+          { "@type": "CollegeOrUniversity", "name": "University of Iowa" }
+        ],
+        "sameAs": [
+          {{ site.author.googlescholar | jsonify }},
+          "https://github.com/{{ site.author.github }}",
+          "https://www.linkedin.com/in/{{ site.author.linkedin }}"
+        ]
+      }
     }
   </script>
 {% endif %}
 
-{% if site.social %}
+{% if site.social.links %}
   <script type="application/ld+json">
     {
       "@context" : "http://schema.org",
