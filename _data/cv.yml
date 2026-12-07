@@ -1,0 +1,113 @@
+# Content for the HTML CV at /cv/ (_pages/cv.html). Publications and teaching
+# come from _data/publications.yml and _data/teaching.yml. The PDF in CV/ is
+# built separately from LaTeX, so keep the two in sync by hand.
+#
+# Item fields: title, org, where, when, sub (extra line), bullets (list)
+
+experience:
+  - title: Postdoctoral Researcher
+    org: University of Pennsylvania · GRASP Lab
+    where: Philadelphia, PA
+    when: 2026 – present
+    sub: "Advisor: George Pappas"
+    bullets:
+      - Safety and red-teaming for LLM-enabled robots
+  - title: Graduate Research Assistant
+    org: Massachusetts Institute of Technology · Aerospace Controls Lab
+    where: Cambridge, MA
+    when: 2021 – 2026
+    sub: "Advisor: Jonathan How"
+    bullets:
+      - Conducted industry-sponsored research on verification and synthesis of safe autonomous systems with learned components subject to uncertainty
+      - Presented and defended findings through written journal and conference submissions and presentations at group meetings, conferences, and workshops
+      - Contributed to writing and conceptualization of funding proposals
+  - title: Undergraduate Research Assistant
+    org: University of Iowa · Cooperative Autonomous Systems Lab
+    where: Iowa City, IA
+    when: 2019 – 2021
+    sub: "Advisor: Venanzio Cichella"
+    bullets:
+      - Designed algorithms for motion planning and obstacle avoidance of underwater vehicles
+      - Compared adaptive and classical control methods and presented findings in a journal publication
+
+education:
+  - title: PhD, Aeronautics and Astronautics
+    org: Massachusetts Institute of Technology
+    where: Cambridge, MA
+    when: "2026"
+    sub: "Thesis: <i>Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty</i>"
+  - title: SM, Aeronautics and Astronautics
+    org: Massachusetts Institute of Technology
+    where: Cambridge, MA
+    when: "2023"
+    sub: "Thesis: <i>BReach-LP: a Framework for Backward Reachability Analysis of Neural Feedback Loops</i>"
+  - title: BSE, Mechanical Engineering
+    org: University of Iowa
+    where: Iowa City, IA
+    when: "2020"
+
+awards:
+  - title: Outstanding Student Paper Award
+    org: IEEE Aerospace Controls Technical Committee
+    when: "2023"
+    sub: "<i>Backward Reachability Analysis of Neural Feedback Loops</i>"
+  - title: Runner-Up, Best Paper Award
+    org: ICML Workshop on Formal Verification of Machine Learning
+    when: "2022"
+    sub: "<i>Backward Reachability Analysis of Neural Feedback Loops</i>"
+
+# Extra rows appended to the teaching section
+training:
+  - title: MIT Communication Lab Training Series
+    org: Pedagogical training
+    when: 2023 – 2024
+
+presentations:
+  - {title: "American Control Conference (ACC)", sub: Talk, when: "2025"}
+  - {title: "International Conference on Robotics and Automation (ICRA)", sub: Talk, when: "2024"}
+  - {title: "Allerton Conference", sub: Invited talk, when: "2023"}
+  - {title: "American Control Conference (ACC)", sub: Talk, when: "2023"}
+  - {title: "Conference on Decision and Control (CDC)", sub: Talk, when: "2022"}
+  - {title: "ICML Workshop on Formal Verification of Machine Learning", sub: Talk, when: "2022"}
+  - {title: "ICRA Workshop on Safe and Reliable Robot Autonomy under Uncertainty", sub: Talk, when: "2022"}
+  - {title: "AIAA SciTech Forum", sub: Talk, when: "2021"}
+
+service:
+  - group: Community
+    items:
+      - {title: "Lead Organizer", sub: "Workshop on Formal Verification of Control Systems with NN Components, ACC", when: "2025"}
+      - {title: "Session Co-Chair", sub: "Safe Control I, ACC", when: "2025"}
+      - {title: "Student Volunteer", sub: "ACC", when: "2025"}
+  - group: MIT
+    items:
+      - {title: "Fellow", sub: "AeroAstro Communication Lab", when: "2023 – 2026"}
+      - {title: "Mentor", sub: "Graduate Application Assistance Program", when: "2024, 2025"}
+      - {title: "Panelist", sub: "AeroAstro Communication Lab Master's Kickoff Seminar", when: "2025"}
+      - {title: "Panelist", sub: "MIT Communication Lab Summer Institute", when: "2024"}
+      - {title: "Panelist", sub: "Graduate Association of Aeronautics and Astronautics Seminar", when: "2024"}
+      - {title: "Student Liaison", sub: "LIDS Seminar Speaker Series", when: "2023"}
+      - {title: "Mentor", sub: "Freshman Pre-Orientation Program", when: "2022"}
+  - group: University of Iowa
+    items:
+      - {title: "Panelist", sub: "New Student Seminar", when: "2019"}
+
+reviewing:
+  journals:
+    - Automatica
+    - AIAA Journal of Guidance, Control, and Dynamics (JGCD)
+    - IEEE Control Systems Letters (L-CSS)
+    - IEEE Open Journal of Control Systems (OJ-CSYS)
+    - IEEE Robotics and Automation Letters (RA-L)
+    - IEEE Transactions on Automatic Control (TAC)
+    - IEEE Transactions on Robotics (T-RO)
+    - Journal of Field Robotics (JFR)
+    - "Nonlinear Analysis: Hybrid Systems"
+    - Ocean Engineering
+  conferences:
+    - American Control Conference (ACC)
+    - IEEE Conference on Decision and Control (CDC)
+    - IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+    - Learning for Dynamics and Control (L4DC)
+    - Symposium on AI Verification (SAIV)
+  workshops:
+    - "RSS 2024 Workshop: Towards Safe Autonomy"

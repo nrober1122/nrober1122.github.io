@@ -1,0 +1,10 @@
+{%- comment -%} One CV row. Expects `item` with title, and optionally org, where, when, sub, bullets. {%- endcomment -%}
+<div class="cv-item">
+  <div class="cv-item__head">
+    <h3 class="cv-item__title">{{ item.title }}</h3>
+    {% if item.when %}<span class="cv-item__when">{{ item.when }}</span>{% endif %}
+  </div>
+  {% if item.org %}<p class="cv-item__org">{{ item.org }}{% if item.where %}<span class="cv-item__where"> · {{ item.where }}</span>{% endif %}</p>{% endif %}
+  {% if item.sub %}<p class="cv-item__sub">{{ item.sub }}</p>{% endif %}
+  {% if item.bullets %}<ul class="cv-item__bullets">{% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+</div>
