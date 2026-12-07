@@ -1,211 +1,58 @@
 ---
 layout: archive
 title: "Personal Interests"
+subtitle: "Getting away from the lab"
 permalink: /personal-interests/
 author_profile: true
+# Photo collage in justified rows: every photo keeps its aspect ratio (w × h of the
+# displayed image) and rows fill the width, so order sets the rows. coords may be empty.
+# Images are resized copies in images/personal_interests/web/ (~1800px long edge).
+interests: [biking, hiking, camping, running, traveling, weightlifting, ultimate frisbee, iowa football]
+photos:
+  - {file: kyoto.jpg,             w: 4, h: 3, activity: Traveling Japan,               place: "Kyoto, Japan",           coords: "34.99°N 135.78°E"}
+  - {file: via_ferrata.jpg,       w: 3, h: 4, activity: Via ferrata,                   place: "Ouray, CO",              coords: "38.02°N 107.67°W"}
+  - {file: skydiving.jpg,         w: 1440, h: 1085, activity: Skydiving,               place: "Newport, RI",            coords: "41.49°N 71.31°W"}
+  - {file: race.jpg,              w: 2138, h: 2629, activity: Cambridge Half Marathon, place: "Cambridge, MA",          coords: "42.37°N 71.11°W"}
+  - {file: iowa_game.jpg,         w: 4, h: 3, activity: Cheering on the Hawkeyes, place: "Piscataway, NJ",  coords: "40.51°N 74.46°W"}
+  - {file: matterhorn.jpg,        w: 3, h: 4, activity: Traveling Europe,              place: "Zermatt, Switzerland",   coords: "46.02°N 7.75°E"}
+  - {file: biking.jpg,            w: 4, h: 3, activity: Bike ride to Provincetown,     place: "Cape Cod, MA",           coords: "42.05°N 70.19°W"}
+  - {file: backpacking_self.jpg,  w: 1137, h: 1800, activity: Backpacking,             place: "San Isabel NF, CO", coords: "38.0°N 105.6°W"}
+  - {file: snowshoeing.jpg,       w: 1, h: 1, activity: Snowshoeing,                   place: "Duluth, MN",             coords: "46.79°N 92.10°W"}
+  - {file: backpacking_group.jpg, w: 4, h: 3, activity: Backpacking the Four Pass Loop, place: "Maroon Bells, CO",      coords: "39.10°N 106.94°W"}
+  - {file: sailing.jpg,           w: 4, h: 3, activity: Sailing on the Charles,        place: "Cambridge, MA",          coords: "42.36°N 71.09°W"}
 ---
 
-When I'm not working or studying for classes, I like to spend time outdoors biking, hiking, and camping.
+{% include base_path %}
+
+When I'm not working, I like to spend time outdoors biking, hiking, and camping.
 I also enjoy weightlifting, playing ultimate frisbee, and watching Iowa football.
 
-<!-- ![Backpacking](../images/personal_interests/backpacking_self.jpg)
-*Backpacking in Colorado*
+<ul class="interest-tags" aria-label="Interests">
+  {% for t in page.interests %}<li>{{ t }}</li>{% endfor %}
+</ul>
 
-<img src="../images/personal_interests/backpacking_self.jpg" alt="drawing" width="200"/> -->
-
-<!-- <style>
-    .image-gallery {
-    display: flex;
-    flex-wrap: nowrap;
-    flex-direction: column; /* Stack figures vertically */
-    justify-content: right; /* Center-align figures */
-    gap: 20px; /* Adjust spacing between figures */
-    }
-
-    figure {
-    text-align: left; /* Left-align captions */
-    height: 600px; /*Adjust maximum width for figures*/
-    }
-
-    figure img {
-    width: auto;
-    display: block;
-    }
-
-    figcaption {
-    margin-top: 5px; /* Adjust margin between image and caption */
-    }
-</style> -->
-
-<!-- <style>
-  .image-gallery {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Center-align figures horizontally */
-    gap: 20px; /* Adjust spacing between figures */
-  }
-
-  figure {
-    text-align: center; /* Center-align captions */
-    max-width: 100%; /* Ensure figures don't exceed container width */
-  }
-
-  figure img {
-    max-width: 100%; /* Ensure images fit within figures */
-    /* height: auto; Allow images to maintain aspect ratio */
-    display: block;
-    margin: 0 auto;
-  }
-
-  figcaption {
-    margin-bottom: 5px; /* Adjust margin between image and caption */
-  }
-</style>
-
-<div class="image-gallery">
-  <figure>
-    <img src="../images/personal_interests/backpacking_self.jpg" alt="Backpacking in Colorado" style="height:600px; width: auto">
-    <figcaption>Backpacking Trip - Sangre De Cristo Wilderness, CO</figcaption>
+<div class="gallery">
+  {% for p in page.photos %}
+  {% assign ar = p.w | times: 1.0 | divided_by: p.h | round: 3 %}
+  <figure class="gallery__tile" style="--ar: {{ ar }}; aspect-ratio: {{ p.w }} / {{ p.h }}">
+    <button class="gallery__open" type="button" aria-label="View larger: {{ p.activity }}, {{ p.place }}">
+      <img src="{{ base_path }}/images/personal_interests/web/{{ p.file }}" alt="{{ p.activity }}, {{ p.place }}" loading="lazy">
+    </button>
+    {% if p.coords != "" %}<span class="gallery__coords" aria-hidden="true">{{ p.coords }}</span>{% endif %}
+    <figcaption class="gallery__cap">
+      <span class="gallery__place">{{ p.place }}</span>
+      <span class="gallery__activity">{{ p.activity }}</span>
+    </figcaption>
   </figure>
-  
-
-  <figure>
-    <img src="../images/personal_interests/backpacking_group.jpg" alt="Backpacking in Colorado" style="height:600px; width: auto">
-    <figcaption>Backpacking Trip - Sangre De Cristo Wilderness, CO</figcaption>
-  </figure>
-
-  <figure>
-    <img src="../images/personal_interests/matterhorn.jpg" alt="Backpacking in Colorado" style="height:600px; width: auto">
-    <figcaption>Backpacking Trip - Sangre De Cristo Wilderness, CO</figcaption>
-  </figure>
-
-  <figure>
-    <img src="../images/personal_interests/backpacking_self.jpg" alt="Backpacking in Colorado" style="height:600px; width: auto">
-    <figcaption>Backpacking Trip - Sangre De Cristo Wilderness, CO</figcaption>
-  </figure>
-
-  <figure>
-    <img src="../images/personal_interests/backpacking_self.jpg" alt="Backpacking in Colorado" style="height:600px; width: auto">
-    <figcaption>Backpacking Trip - Sangre De Cristo Wilderness, CO</figcaption>
-  </figure>
-</div> -->
-
-
-<!-- <style>
-  .image-gallery {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-  }
-
-  figure {
-    text-align: center;
-    max-width: 100%; /* Ensure figures don't exceed container width */
-    width: 100%; /* Make figures occupy full width */
-  }
-
-  figure img {
-    max-width: 100%; /* Ensure images fit within figures */
-    max-height: 600px; /* Set maximum height for images */
-    width: auto; /* Allow images to adjust width */
-    display: block;
-    margin: 0 auto;
-  }
-
-  figcaption {
-    margin-top: 5px;
-  }
-</style>
-
-<div class="image-gallery">
-  <figure>
-    <img src="../images/personal_interests/backpacking_self.jpg" alt="Backpacking in Colorado">
-    <figcaption>Backpacking Trip - San Isabel National Forest, CO</figcaption>
-  </figure>
-
-  <!-- Add the rest of your figure elements here -->
-
-
-<!-- <head>
-  <title>Image Gallery</title>
-  <style>
-    /* CSS styles */
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center; /* Center content horizontally */
-      justify-content: center; /* Center content vertically */
-      margin: 0;
-    }
-    .image-container {
-      display: block;
-      text-align: center; /* Center images and captions within their container */
-      margin-bottom: 20px; /* Adjust spacing between images */
-    }
-    .image-container img {
-      display: block;
-      width: auto;
-      height: 600px; /* Set a fixed height for the images */
-      object-fit: cover; /* Maintain aspect ratio and fill the container */
-      margin: 0 auto; /* Center the images horizontally */
-    }
-    .caption {
-      text-align: center;
-      margin-top: 5px; /* Adjust spacing between image and caption */
-    }
-  </style>
-</head>
-<body> -->
-
-<style>
-    /* CSS styles */
-    .image-container {
-      display: block;
-      text-align: center; /* Center images and captions within their container */
-      margin-bottom: 30px; /* Adjust spacing between images */
-    }
-    .image-container img {
-      display: block;
-      width: auto;
-      height: 600px; /* Set a fixed height for the images */
-      object-fit: cover; /* Maintain aspect ratio and fill the container */
-      margin: 0 auto; /* Center the images horizontally */
-    }
-    .caption {
-      text-align: center;
-      margin-top: 5px; /* Adjust spacing between image and caption */
-    }
-</style>
-
-<div class="image-container">
-  <img src="../images/personal_interests/biking.jpg" alt="Image 1">
-  <p class="caption">Bike Ride to Provincetown - Cape Cod, MA</p>
+  {% endfor %}
 </div>
 
-<div class="image-container">
-  <img src="../images/personal_interests/matterhorn.jpg" alt="Image 2">
-  <p class="caption">Traveling Europe - Zermatt, Switzerland</p>
-</div>
-
-<div class="image-container">
-  <img src="../images/personal_interests/backpacking_group.JPG" alt="Image 1">
-  <p class="caption">Backpacking Trip - Four Pass Loop, CO</p>
-</div>
-
-<div class="image-container">
-  <img src="../images/personal_interests/backpacking_self.jpg" alt="Image 2">
-  <p class="caption">Backpacking Trip - San Isabel National Forest, CO</p>
-</div>
-
-<div class="image-container">
-  <img src="../images/personal_interests/snowshoeing.JPG" alt="Image 2">
-  <p class="caption">Snowshoeing Trip - Duluth, MN</p>
-</div>
-
-<div class="image-container">
-  <img src="../images/personal_interests/sailing.JPEG" alt="Image 2">
-  <p class="caption">Sailing - Cambridge, MA</p>
-</div>
-
-
+<dialog class="lightbox" aria-label="Photo viewer">
+  <button class="lightbox__close" type="button" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+  <figure class="lightbox__fig">
+    <img alt="">
+    <figcaption class="lightbox__cap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+</dialog>

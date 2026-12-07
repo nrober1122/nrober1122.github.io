@@ -1,0 +1,14 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- inertial frame -->
+  <path class="mut solid" d="M30 18L18 26M30 18V32M30 18L42 26"/>
+  <!-- desired path with target frame -->
+  <path d="M10 78C30 62 44 60 56 64S100 92 150 86"/>
+  <path d="M145 82l5 4-6 3"/>
+  <path class="mut solid" d="M56 64l14 0M56 64l-4 12M56 64l6 11"/>
+  <!-- position vectors and error frame -->
+  <path class="mut solid" d="M30 18L56 64M30 18L118 32M56 64L118 32"/>
+  <path class="mut" d="M70 30L120 26M70 30L62 62"/>
+  <!-- submarine -->
+  <path class="plane" d="M104 33C104 30 112 28 122 28H138C144 28 148 30 148 32S144 37 138 37H122C112 37 104 35 104 33z"/>
+  <path class="plane" d="M128 28v-5h7v5"/>
+</svg>

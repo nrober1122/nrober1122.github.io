@@ -1,0 +1,12 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- floor -->
+  <path class="mut solid" d="M18 92L44 62H156L130 92z"/>
+  <!-- projection of the path on the floor -->
+  <path class="mut" d="M40 86C60 90 70 82 82 72S108 66 136 74"/>
+  <!-- desired path and the vehicle converging to it -->
+  <path class="mut" d="M24 52C40 58 56 56 70 40S100 14 146 24"/>
+  <path d="M46 46C38 50 36 56 44 57S62 54 70 40S100 14 146 24"/>
+  <circle cx="47" cy="45" r="2.6"/>
+  <path class="mut solid" d="M21 49l6 6M27 49l-6 6"/>
+  <path d="M141 20l5 4-6 2"/>
+</svg>

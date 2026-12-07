@@ -1,0 +1,13 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- obstacle, keep-out, and robust margin -->
+  <circle class="tintfill" cx="92" cy="60" r="12"/>
+  <circle class="dash" cx="92" cy="60" r="21"/>
+  <circle class="mut" cx="92" cy="60" r="29"/>
+  <!-- path around the inflated margin -->
+  <path d="M30 76C50 76 52 24 92 22S132 40 152 34"/>
+  <path d="M146.5 31.5l5.5 2.5-4 4.5"/>
+  <!-- true state and estimate uncertainty -->
+  <ellipse class="dash" cx="34" cy="72" rx="15" ry="10"/>
+  <circle class="mut solid" cx="38" cy="69" r="2.2"/>
+  <circle class="fillc" cx="30" cy="76" r="3.5"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- zoomed backprojection: bounding box, true set, partitions -->
+  <rect class="soft" x="12" y="10" width="46" height="80" rx="2"/>
+  <path class="dash" d="M22 84L48 18 54 22 30 86z"/>
+  <g class="tintfill">
+    <rect x="21" y="72" width="10" height="12" rx="1"/><rect x="26" y="60" width="10" height="13" rx="1"/>
+    <rect x="31" y="48" width="10" height="13" rx="1"/><rect x="36" y="36" width="10" height="13" rx="1"/>
+    <rect x="41" y="24" width="10" height="13" rx="1"/><rect x="45" y="16" width="9" height="10" rx="1"/>
+  </g>
+  <!-- zoom lines -->
+  <path class="mut" d="M58 10L76 56M58 90L76 68"/>
+  <!-- sequence of backprojection sets toward the target -->
+  <rect x="76" y="56" width="9" height="12" rx="1.5"/>
+  <rect class="soft" x="92" y="38" width="12" height="10" rx="1.5"/>
+  <rect class="soft" x="112" y="34" width="14" height="10" rx="1.5"/>
+  <rect class="softer" x="132" y="48" width="11" height="13" rx="1.5"/>
+  <rect class="unsafe" x="136" y="72" width="12" height="16" rx="1.5"/>
+</svg>

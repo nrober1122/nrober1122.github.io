@@ -1,0 +1,20 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- NN controller -->
+  <g class="nn" transform="translate(2 1) scale(1.25)">
+    <path class="mut solid" d="M10 14L20 9M10 14L20 18M10 14L20 27M10 23L20 9M10 23L20 18M10 23L20 27M20 9L30 14M20 18L30 14M20 27L30 14M20 9L30 23M20 18L30 23M20 27L30 23"/>
+    <circle class="node" cx="10" cy="14" r="2.3"/><circle class="node" cx="10" cy="23" r="2.3"/>
+    <circle class="node" cx="20" cy="9" r="2.3"/><circle class="node" cx="20" cy="18" r="2.3"/><circle class="node" cx="20" cy="27" r="2.3"/>
+    <circle class="node" cx="30" cy="14" r="2.3"/><circle class="node" cx="30" cy="23" r="2.3"/>
+  </g>
+  <!-- obstacle with keep-out -->
+  <circle class="unsafe" cx="92" cy="76" r="10"/>
+  <circle class="dash" cx="92" cy="76" r="18"/>
+  <!-- reachable sets grow with bounded uncertainty, staying clear -->
+  <rect x="10" y="66" width="10" height="10" rx="2"/>
+  <rect class="soft tintfill" x="32" y="52" width="13" height="13" rx="2"/>
+  <rect class="soft tintfill" x="56" y="38" width="16" height="16" rx="2"/>
+  <rect class="softer tintfill" x="84" y="28" width="19" height="19" rx="2.5"/>
+  <rect class="softer tintfill" x="114" y="30" width="22" height="22" rx="2.5"/>
+  <!-- certified -->
+  <path d="M141 74l5 5 9-11"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- obstacle (3D box) -->
+  <path class="unsafe" d="M92 34h24v54H92z"/>
+  <path class="mut" d="M92 34l10-8h24l-10 8M126 26v54l-10 8"/>
+  <!-- backprojection sets inside -->
+  <path class="soft tintfill" d="M97 52h11v14H97z"/>
+  <path class="softer tintfill" d="M104 62h10v16h-10z"/>
+  <!-- initial set (3D box) -->
+  <path d="M20 24h10v18H20zM20 24l4-3h10l-4 3M34 21v18l-4 3"/>
+  <!-- trajectory bundles -->
+  <path class="soft" d="M32 28C64 24 100 18 150 26M32 31C64 28 100 22 150 31M32 34C64 32 100 26 150 36"/>
+  <path class="soft" d="M26 42C30 56 40 66 76 86M28 42C34 54 46 62 82 80M30 42C38 52 52 58 86 72"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- obstacle -->
+  <rect class="unsafe" x="90" y="10" width="26" height="22" rx="1.5"/>
+  <!-- forward sets -->
+  <rect x="8" y="44" width="14" height="18" rx="2"/>
+  <rect class="soft tintfill" x="32" y="40" width="20" height="24" rx="2"/>
+  <!-- coarse set intersects the obstacle ... -->
+  <rect class="mut" x="62" y="26" width="38" height="44" rx="2"/>
+  <!-- ... refined pieces do not -->
+  <rect class="tintfill" x="65" y="40" width="11" height="12" rx="1.5"/>
+  <rect class="tintfill" x="78" y="38" width="12" height="13" rx="1.5"/>
+  <rect class="tintfill" x="69" y="54" width="13" height="12" rx="1.5"/>
+  <rect class="tintfill" x="84" y="53" width="12" height="13" rx="1.5"/>
+  <path d="M104 50H146"/>
+  <path d="M141 46l5 4-5 4"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- runway -->
+  <path class="mut" d="M4 44H156M4 92H156"/>
+  <!-- perception: clean frame -> attacked frame -->
+  <rect x="122" y="8" width="30" height="20" rx="2"/>
+  <rect class="tint" x="126" y="12" width="7" height="6"/><rect class="tint2" x="133" y="12" width="7" height="6"/><rect class="tint" x="140" y="12" width="8" height="6"/>
+  <rect class="tint2" x="126" y="18" width="7" height="6"/><rect class="tint3" x="133" y="18" width="7" height="6"/><rect class="tint" x="140" y="18" width="8" height="6"/>
+  <!-- unfiltered path leaves the runway -->
+  <path class="mut" d="M44 68C70 68 88 58 104 34"/>
+  <path class="mut solid" d="M101 27l7 7M108 27l-7 7"/>
+  <!-- filtered path stays centered -->
+  <path d="M44 68H150"/>
+  <path d="M145 64l5 4-5 4"/>
+  <!-- aircraft (top view) -->
+  <path class="plane" d="M42 68l-6-2.5h-5l-6-11h-3.5l2.5 11h-8l-3-3.5h-2l1 6-1 6h2l3-3.5h8l-2.5 11h3.5l6-11h5z"/>
+</svg>

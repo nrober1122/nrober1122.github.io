@@ -77,6 +77,8 @@ to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS
 During my PhD, I was a fellow in the [MIT AeroAstro Communications Lab](https://mitcommlab.mit.edu/aeroastro/).
 As a CommLab fellow, I helped develop online resources and worked with peers in one-on-one coaching sessions to build technical communication skills within the department.
 
+[Check out the material I helped prepare](/commlab/){: .text-link}
+
 <!---
 A data-driven personal website
 ======

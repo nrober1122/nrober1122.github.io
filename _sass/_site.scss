@@ -1264,6 +1264,257 @@ a {
   }
 }
 
+/* ---------- Personal interests: tags, photo collage, lightbox ---------- */
+
+.prose .interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.2em 0.7em;
+    font-family: $mono-font;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+
+    &::before {
+      content: "#";
+      margin-right: 0.15em;
+      color: var(--accent);
+    }
+  }
+}
+
+/* Justified rows: each tile grows in proportion to its aspect ratio (--ar), so
+   every photo in a row shares one height and none are cropped. */
+.gallery {
+  --row: 13rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  @media (max-width: 640px) {
+    --row: 11rem;
+    gap: 0.5rem;
+  }
+}
+
+.gallery__tile {
+  position: relative;
+  display: block;
+  flex: var(--ar) 1 calc(var(--ar) * var(--row));
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+  background: var(--subtle);
+
+  /* viewfinder corners */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border-color: rgba(255, 255, 255, 0.85);
+    border-style: solid;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s $ease;
+  }
+
+  &::before {
+    top: 10px;
+    right: 10px;
+    border-width: 1.5px 1.5px 0 0;
+    transform: translate(-4px, 4px);
+  }
+
+  &::after {
+    bottom: 10px;
+    left: 10px;
+    border-width: 0 0 1.5px 1.5px;
+    transform: translate(4px, -4px);
+  }
+
+  &:hover::before,
+  &:hover::after,
+  &:focus-within::before,
+  &:focus-within::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gallery__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.6s $ease;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
+
+.gallery__tile:hover img {
+  transform: scale(1.04);
+}
+
+.gallery__coords {
+  position: absolute;
+  z-index: 1;
+  top: 0.6rem;
+  left: 0.7rem;
+  padding: 0.1em 0.45em;
+  font-family: $mono-font;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: rgba(10, 14, 20, 0.45);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.gallery__cap {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0; /* the theme gives figcaption a bottom margin */
+  padding: 2.5rem 0.9rem 0.75rem 1.9rem;
+  font-family: $display-font;
+  color: #fff;
+  background: linear-gradient(to top, rgba(8, 12, 18, 0.72), rgba(8, 12, 18, 0));
+  pointer-events: none;
+}
+
+.gallery__place {
+  font-family: $mono-font;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  opacity: 0.8;
+}
+
+.gallery__activity {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Small screens: keep only the activity on each tile (the lightbox shows the rest). */
+@media (max-width: 640px) {
+  .gallery__coords,
+  .gallery__place {
+    display: none;
+  }
+
+  .gallery__cap {
+    padding: 2rem 0.6rem 0.55rem;
+  }
+
+  .gallery__activity {
+    font-size: 0.82rem;
+  }
+}
+
+.lightbox {
+  width: min(92vw, 1200px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  overflow: visible;
+  color: #fff;
+  background: transparent;
+  border: 0;
+
+  &::backdrop {
+    background: rgba(6, 9, 13, 0.88);
+    backdrop-filter: blur(3px);
+  }
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.lightbox__fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+
+  img {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 8px;
+  }
+}
+
+.lightbox__cap {
+  margin-top: 0.75rem;
+  font-family: $mono-font;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.lightbox__close { top: 1.25rem; right: 1.25rem; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: 1.25rem; }
+.lightbox__nav--next { right: 1.25rem; }
+
 /* ---------- News ---------- */
 
 .news ul {

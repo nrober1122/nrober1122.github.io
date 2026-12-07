@@ -1,0 +1,16 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- water -->
+  <path class="mut solid wave" d="M10 84q4-3 8 0t8 0M48 16q4-3 8 0t8 0M120 24q4-3 8 0t8 0M70 90q4-3 8 0t8 0"/>
+  <!-- nominal (disturbed) trajectory -->
+  <path class="mut" d="M124 74C100 76 70 76 34 60"/>
+  <!-- reach sets along the actual trajectory -->
+  <rect class="soft tintfill" x="102" y="58" width="13" height="13" rx="2"/>
+  <rect class="soft tintfill" x="83" y="47" width="15" height="15" rx="2"/>
+  <rect class="softer tintfill" x="63" y="36" width="17" height="17" rx="2"/>
+  <rect class="softer tintfill" x="41" y="24" width="19" height="19" rx="2"/>
+  <path d="M126 72C100 66 80 50 36 30"/>
+  <path d="M42.5 29l-6.5 1 4 5"/>
+  <!-- USV (catamaran, top view) in its initial set -->
+  <rect x="122" y="62" width="26" height="20" rx="2"/>
+  <path class="hull" d="M146 67.5h-13l-4 2 4 2h13zM146 72.5h-13l-4 2 4 2h13z"/>
+</svg>

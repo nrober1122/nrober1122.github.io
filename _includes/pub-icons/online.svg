@@ -1,0 +1,11 @@
+<svg class="pub-icon" viewBox="0 0 160 100" aria-hidden="true">
+  <!-- data collected along the past trajectory -->
+  <path class="mut solid" d="M10 84C30 80 44 70 58 62S88 44 100 42"/>
+  <g class="pts"><circle cx="10" cy="84" r="2"/><circle cx="24" cy="81" r="2"/><circle cx="38" cy="75" r="2"/><circle cx="52" cy="66" r="2"/><circle cx="66" cy="58" r="2"/><circle cx="80" cy="50" r="2"/><circle cx="92" cy="44" r="2"/></g>
+  <!-- current state -->
+  <circle class="fillc" cx="102" cy="42" r="3.5"/>
+  <!-- online reachable set ahead -->
+  <path class="dash tintfill" d="M104 36C116 18 146 16 152 30S146 64 128 62S98 52 104 36z"/>
+  <!-- region to certify against -->
+  <rect class="unsafe" x="118" y="70" width="18" height="16" rx="1.5"/>
+</svg>
