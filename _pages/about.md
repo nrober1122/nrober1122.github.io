@@ -3,7 +3,7 @@ layout: home
 permalink: /
 title: "Nicholas Rober"
 excerpt: "About me"
-description: "Nicholas Rober is a postdoctoral researcher at the University of Pennsylvania working on safety for learning-enabled and LLM-enabled robots: red-teaming, reachability analysis, and safety filtering."
+description: "Nicholas Rober is a postdoctoral researcher at the University of Pennsylvania working on safety for learning- and LLM-enabled robots with a focus on reachability analysis, safety filtering, and red-teaming."
 redirect_from: 
   - /about/
   - /about.html
