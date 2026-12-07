@@ -170,10 +170,23 @@
       return false;
     };
 
+    // New goals are not placed under the cursor's keep-out region.
+    var nearCursor = function (x, y) {
+      return pointer.active && Math.hypot(x - pointer.x, y - pointer.y) < CURSOR_R + ROBOT_R + 20;
+    };
+    // A robot is stuck when it hasn't come PROGRESS_PX closer to its goal
+    // in STUCK_S seconds.
+    var PROGRESS_PX = 8, STUCK_S = 3;
+    var setGoal = function (bot, g) {
+      bot.goal = g;
+      bot.best = Infinity;
+      bot.noProgress = 0;
+    };
+
     var freePoint = function (pad, xmin, xmax) {
       var lo = xmin == null ? 40 : xmin, hi = xmax == null ? W - 40 : xmax;
       for (var tries = 0; tries < 60; tries++) {
-        var x = rand(lo, hi), y = rand(30, H - 30), ok = !hiddenAt(x, y);
+        var x = rand(lo, hi), y = rand(30, H - 30), ok = !hiddenAt(x, y) && !nearCursor(x, y);
         for (var i = 0; ok && i < obstacles.length; i++) {
           var o = obstacles[i];
           if (Math.hypot(x - o.x, y - o.y) < o.r + pad) ok = false;
@@ -234,7 +247,7 @@
     var BEHIND_P = 0.6;
     var isFree = function (x, y, pad) {
       if (x < 30 || x > W - 30 || y < 24 || y > H - 24) return false;
-      if (hiddenAt(x, y)) return false;
+      if (hiddenAt(x, y) || nearCursor(x, y)) return false;
       for (var i = 0; i < obstacles.length; i++) {
         var o = obstacles[i];
         if (Math.hypot(x - o.x, y - o.y) < o.r + pad) return false;
@@ -361,8 +374,8 @@
         for (var i = 0; i < reg.bots; i++) {
           var p = freePoint(MARGIN + 20, Math.max(40, reg.x0), Math.min(W - 40, reg.x1));
           var bot = { x: p.x, y: p.y, th: rand(0, 6.28), goal: null,
-                      trail: [], active: 0, nom: { x: 0, y: 0 }, u: { x: 0, y: 0 }, stuck: 0, boost: 1 };
-          bot.goal = pickGoal(bot);
+                      trail: [], active: 0, nom: { x: 0, y: 0 }, u: { x: 0, y: 0 }, boost: 1 };
+          setGoal(bot, pickGoal(bot));
           robots.push(bot);
         }
       });
@@ -413,7 +426,11 @@
       robots.forEach(function (bot) {
         var gx = bot.goal.x - bot.x, gy = bot.goal.y - bot.y;
         var gd = Math.hypot(gx, gy);
-        if (gd < 10) { bot.goal = pickGoal(bot); return; }
+        if (gd < 10) { setGoal(bot, pickGoal(bot)); return; }
+        // Track progress: the closest the robot has come to its goal. Long
+        // trips and detours are fine as long as that keeps shrinking.
+        if (gd < bot.best - PROGRESS_PX) { bot.best = gd; bot.noProgress = 0; }
+        else bot.noProgress += dt;
         var k = Math.min(1, gd / 60);
         // Cross the open title column briskly; it has nothing to avoid. The
         // speed multiplier eases in and out (~1 s) rather than jumping.
@@ -448,12 +465,11 @@
           d = Math.atan2(Math.sin(d), Math.cos(d));
           bot.th += d * Math.min(1, dt * 5);
         }
-        // Escape rare deadlocks by choosing a new goal.
-        bot.stuck = Math.hypot(u.x, u.y) < 3 ? bot.stuck + dt : 0;
-        if (bot.stuck > 1.5) {
+        // Stuck (deadlocked, or circling a goal the cursor sits on): no
+        // progress for a while, so pick a plain free goal on this side.
+        if (bot.noProgress > STUCK_S) {
           var hs = sideOf(bot.x);
-          bot.goal = hs ? freePoint(MARGIN + 20, hs.x0, hs.x1) : freePoint(MARGIN + 20);
-          bot.stuck = 0;
+          setGoal(bot, hs ? freePoint(MARGIN + 20, hs.x0, hs.x1) : freePoint(MARGIN + 20));
         }
         bot.trail.push(bot.x, bot.y);
         if (bot.trail.length > 90) bot.trail.splice(0, 2);
