@@ -21,8 +21,12 @@ layout: default
         <h1 class="hero__name">{{ site.name }}</h1>
 
         <p class="hero__type" aria-label="{{ page.hero.prefix }} {{ page.hero.rotate | join: ', ' }}">
-          <span aria-hidden="true">{{ page.hero.prefix }}</span>
-          <span class="hero__typed" aria-hidden="true" data-phrases='{{ page.hero.rotate | jsonify }}'>{{ page.hero.rotate | first }}</span><span class="hero__caret" aria-hidden="true"></span>
+          <span class="hero__type-line" aria-hidden="true"><span>{{ page.hero.prefix }}</span>
+          <span class="hero__typed" data-phrases='{{ page.hero.rotate | jsonify }}'>{{ page.hero.rotate | first }}</span><span class="hero__caret"></span></span>
+          {%- comment -%} Invisible copies of every full phrase, stacked in the same grid cell,
+              so the line keeps the height of the longest one while typing. {%- endcomment -%}
+          {% for phrase in page.hero.rotate %}<span class="hero__type-ghost" aria-hidden="true"><span>{{ page.hero.prefix }}</span>
+          <span class="hero__typed-ghost">{{ phrase }}</span><span class="hero__caret-ghost"></span></span>{% endfor %}
         </p>
 
         {% if page.hero.role %}<p class="hero__role">{{ page.hero.role }}</p>{% endif %}

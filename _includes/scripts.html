@@ -1,5 +1,5 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
-<script src="{{ base_path }}/assets/js/site.js" defer></script>
+<script src="{{ base_path }}/assets/js/site.js?v={{ site.time | date: "%s" }}" defer></script>
 
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}
