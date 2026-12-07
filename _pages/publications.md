@@ -34,9 +34,9 @@ You can also find my articles on [my Google Scholar profile]({{ site.author.goog
 <div class="pub-timeline">
 {% assign years = pubs | group_by: "year" %}
 {% for y in years %}
-  <section class="pub-year">
-    <h2 class="pub-year__label">{{ y.name }}</h2>
-    <div class="pub-year__items">
+  <section class="tl">
+    <h2 class="tl__label">{{ y.name }}</h2>
+    <div class="tl__items">
       {% for pub in y.items %}{% include publication-single.html %}{% endfor %}
     </div>
   </section>

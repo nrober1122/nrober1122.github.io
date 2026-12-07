@@ -4,7 +4,7 @@
 {% include base_path %}
 {% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
 
-<article class="pub" id="{{ pub.key }}" data-topics="{{ pub.topics | join: '|' }}">
+<article class="pub tl__entry" id="{{ pub.key }}" data-topics="{{ pub.topics | join: '|' }}">
   <div class="pub__body">
     <h3 class="pub__title">{{ pub.title }}</h3>
     <p class="pub__authors">{{ authors }}</p>
@@ -48,7 +48,6 @@
       {% endif %}
       {% if pub.links.video %}<a class="pub__link" href="{{ pub.links.video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>{% endif %}
       {% if pub.links.website %}<a class="pub__link" href="{{ pub.links.website }}" target="_blank" rel="noopener"><i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>{% endif %}
-      {% if pub.image %}<button class="pub__link pub__toggle" type="button" aria-expanded="false" aria-controls="fig-{{ pub.key }}"><i class="fas fa-image" aria-hidden="true"></i> Figure</button>{% endif %}
       <button class="pub__link pub__toggle" type="button" aria-expanded="false" aria-controls="bib-{{ pub.key }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</button>
     </div>
 
@@ -81,11 +80,6 @@
   url       = { {{- url -}} },{% endif %}
 }
     {%- endcapture -%}
-    {% if pub.image %}
-    <figure class="pub__fig" id="fig-{{ pub.key }}" hidden>
-      <img data-src="{{ base_path }}/images/publications/{{ pub.image }}" alt="Figure from {{ pub.title | escape }}">
-    </figure>
-    {% endif %}
     <div class="pub__bib" id="bib-{{ pub.key }}" hidden>
       <button class="pub__copy" type="button">copy</button>
       <pre><code>{{ bib | xml_escape }}</code></pre>

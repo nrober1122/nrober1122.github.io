@@ -1,0 +1,47 @@
+# Teaching and mentorship, shown on /teaching/.
+# Institutions and their items display in the order listed here (newest first).
+#
+# Institution fields: short (timeline label), name, location, items
+# Item fields: title, role, when, and optionally code (course number)
+#   or people (list of {name, when}) for mentorship.
+
+- short: MIT
+  name: Massachusetts Institute of Technology
+  location: Cambridge, MA
+  items:
+    - title: "Undergraduate Research Mentorship"
+      role: mentor
+      people:
+        - {name: Dylan Gaillard, when: 2024–Present}
+        - {name: Ryosei Tanakamaru, when: 2025–Present}
+        - {name: Luana Rampelotti, when: Summer 2025}
+
+- short: Northeastern
+  name: Northeastern University
+  location: Boston, MA
+  items:
+    - code: EECE 7398
+      title: "Special Topics: Verifiable Machine Learning"
+      role: guest lecturer
+      when: Fall 2023, 2024, 2025
+
+- short: Iowa
+  name: University of Iowa
+  location: Iowa City, IA
+  items:
+    - code: ME 3600
+      title: "Control of Mechanical Engineering Systems"
+      role: teaching assistant
+      when: Fall 2020
+    - code: ME 4120
+      title: "Advanced Linear Control Systems"
+      role: teaching assistant
+      when: Spring 2020
+    - code: ENGR 1300
+      title: "Introduction to Engineering Computing"
+      role: teaching assistant
+      when: Fall 2018, 2019
+    - code: ENGR 2110
+      title: "Engineering Fundamentals I: Statics"
+      role: teaching assistant
+      when: Summer 2018, 2019

@@ -44,7 +44,7 @@
 
   /* ---------- Scroll reveal ---------- */
   if ("IntersectionObserver" in window && !reduceMotion) {
-    var items = document.querySelectorAll(".pub, .feature__item, .theme, .pubc, .news li");
+    var items = document.querySelectorAll(".tl__entry, .feature__item, .theme, .pubc, .news li");
     if (items.length) {
       document.documentElement.classList.add("reveal-ready");
       var io = new IntersectionObserver(function (entries) {
@@ -546,7 +546,7 @@
   }
   })();
 
-  /* ---------- Publications: figure/cite toggles, copy, topic filters ---------- */
+  /* ---------- Publications: cite toggle, paper menus, copy, topic filters ---------- */
   document.querySelectorAll(".pub__toggle").forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute("aria-controls"));
     if (!panel) return;
@@ -554,8 +554,6 @@
       var open = panel.hidden;
       panel.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
-      var img = panel.querySelector("img[data-src]");
-      if (open && img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); }
     });
   });
   // Paper menus: close on outside click, Escape, or after choosing a link.
@@ -589,7 +587,7 @@
   (function () {
     var chips = document.querySelectorAll(".pub-filter");
     if (!chips.length) return;
-    var years = document.querySelectorAll(".pub-year");
+    var years = document.querySelectorAll(".pub-timeline .tl");
     var apply = function (topic) {
       chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-topic") === topic)); });
       years.forEach(function (y) {
@@ -609,7 +607,7 @@
 
   /* ---------- Card spotlight (follows cursor) ---------- */
   if (window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".feature__wrapper .archive__item, .pub").forEach(function (card) {
+    document.querySelectorAll(".feature__wrapper .archive__item, .tl__entry").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var r = card.getBoundingClientRect();
         card.style.setProperty("--mx", (e.clientX - r.left) + "px");

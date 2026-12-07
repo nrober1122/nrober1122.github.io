@@ -11,7 +11,6 @@
 #   venue     journal / conference / school name as it should display
 #   volume, number, pages, doi, address   optional BibTeX details
 #   topics    list of topic names (must match the chips in _pages/publications.md)
-#   image     figure in images/publications/, shown by the "figure" toggle
 #   links     paper, arxiv, video, website: URLs; code: URL or list of {label, url}
 #             (paper + arxiv together show as one "paper" chip with a publisher/arXiv menu)
 #   awards    list of strings
@@ -38,7 +37,6 @@
   doi: "10.1109/LCSYS.2026.3694504"
   type: article
   topics: [safety filtering, neural feedback loops]
-  image: rober2026guardian.png
   links:
     paper: https://ieeexplore.ieee.org/abstract/document/11523525
     arxiv: https://arxiv.org/abs/2602.06026
@@ -65,7 +63,6 @@
   doi: "10.1109/TCST.2025.3593237"
   type: article
   topics: [reachability, marine robotics]
-  image: mahesh2025safe.png
   links:
     paper: https://ieeexplore.ieee.org/document/11152616
     arxiv: https://arxiv.org/abs/2410.01038
@@ -80,7 +77,6 @@
   doi: "10.1109/LCSYS.2024.3518912"
   type: article
   topics: [reachability, neural feedback loops]
-  image: rober2024carv.gif
   links:
     paper: https://ieeexplore.ieee.org/document/10804193
     arxiv: https://arxiv.org/abs/2410.00145
@@ -94,7 +90,6 @@
   doi: "10.1109/ICRA57147.2024.10610163"
   type: inproceedings
   topics: [reachability, marine robotics]
-  image: rober2023online.gif
   links:
     paper: https://ieeexplore.ieee.org/document/10610163
     arxiv: https://arxiv.org/abs/2310.19256
@@ -107,7 +102,6 @@
   year: 2023
   type: mastersthesis
   topics: [reachability, neural feedback loops]
-  image: rober2023thesis.png
   links:
     paper: https://dspace.mit.edu/entities/publication/75b4a56c-354b-4753-a089-c099157b117b
     code: https://github.com/mit-acl/nn_robustness_analysis
@@ -121,7 +115,6 @@
   doi: "10.23919/ACC55779.2023.10156051"
   type: inproceedings
   topics: [reachability, neural feedback loops]
-  image: rober2023hybrid.png
   links:
     paper: https://ieeexplore.ieee.org/document/10156051
     arxiv: https://arxiv.org/abs/2210.07918
@@ -137,7 +130,6 @@
   doi: "10.1109/OJCSYS.2023.3265901"
   type: article
   topics: [reachability, neural feedback loops]
-  image: rober2023backward.png
   links:
     paper: https://ieeexplore.ieee.org/document/10097878
     arxiv: https://arxiv.org/abs/2209.14076
@@ -153,7 +145,6 @@
   doi: "10.1109/CDC51059.2022.9992847"
   type: inproceedings
   topics: [reachability, neural feedback loops]
-  image: rober2022backward.png
   awards:
     - "Winner: IEEE Aerospace Controls Technical Committee 2023 Outstanding Student Paper Award"
     - "Runner-Up: Best Paper Award (WFVML 2022)"
@@ -173,7 +164,6 @@
   doi: "10.1016/j.oceaneng.2022.110971"
   type: article
   topics: [marine robotics]
-  image: rober20223d.png
   links:
     paper: https://www.sciencedirect.com/science/article/abs/pii/S0029801822003997
     code: https://github.com/caslabuiowa/IowaBB2model
@@ -200,7 +190,6 @@
   doi: "10.2514/1.G005503"
   type: article
   topics: [marine robotics]
-  image: rober2021three.png
   links:
     paper: https://arc.aiaa.org/doi/abs/10.2514/1.G005503
     code: https://github.com/caslabuiowa/IowaBB2model
@@ -214,7 +203,6 @@
   doi: "10.2514/6.2021-1678"
   type: inproceedings
   topics: [marine robotics]
-  image: rober2021geometric.png
   links:
     paper: https://arc.aiaa.org/doi/abs/10.2514/6.2021-1678
     code: https://github.com/caslabuiowa/IowaBB2model

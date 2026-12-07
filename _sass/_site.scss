@@ -76,7 +76,6 @@ $shadow: var(--shadow);
 
 /* Dim white figure thumbnails slightly in dark mode. */
 :root[data-theme="dark"] {
-  .pub__fig img,
   .archive__item-teaser img {
     filter: brightness(0.92);
   }
@@ -824,8 +823,9 @@ a {
   }
 }
 
-/* Year timeline */
-.pub-year {
+/* Timeline (shared by publications, teaching and CommLab):
+   .tl section > .tl__label + .tl__items > .tl__entry */
+.tl {
   display: grid;
   grid-template-columns: 5rem minmax(0, 1fr);
   gap: 0 1.5rem;
@@ -837,8 +837,16 @@ a {
   }
 }
 
-.prose .pub-year__label,
-.pub-year__label {
+.tl--wide {
+  grid-template-columns: 9rem minmax(0, 1fr);
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prose .tl__label,
+.tl__label {
   position: sticky;
   top: 5rem;
   align-self: start;
@@ -859,7 +867,16 @@ a {
   }
 }
 
-.pub-year__items {
+.tl__sub {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.tl__items {
   position: relative;
   border-left: 1px solid var(--hair);
   padding-left: 1.75rem;
@@ -869,7 +886,7 @@ a {
   }
 }
 
-.pub {
+.tl__entry {
   position: relative;
   isolation: isolate;
   padding: 1.25rem 0 1.4rem;
@@ -878,7 +895,7 @@ a {
 
   &[hidden] { display: none; }
 
-  .pub-year:last-child &:last-child {
+  .tl:last-child &:last-child {
     border-bottom: 0;
   }
 
@@ -910,7 +927,7 @@ a {
   }
 }
 
-.pub::before {
+.tl__entry::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -925,7 +942,7 @@ a {
   transition: opacity 0.3s ease;
 }
 
-.pub:hover::before {
+.tl__entry:hover::before {
   opacity: 1;
 }
 
@@ -953,7 +970,8 @@ a {
   color: var(--ink);
 }
 
-.pub__status {
+.pub__status,
+.tl__badge {
   display: inline-block;
   margin-left: 0.4em;
   padding: 0.05em 0.55em;
@@ -1103,26 +1121,8 @@ a {
   }
 }
 
-/* Figure preview (the theme gives figure display:flex, so restate hidden) */
-.pub__fig[hidden],
 .pub__bib[hidden] {
   display: none;
-}
-
-.pub__fig {
-  margin: 0.75rem 0 0;
-  padding: 0.75rem;
-  background: var(--thumb-bg);
-  border: 1px solid var(--hair);
-  border-radius: 8px;
-
-  img {
-    display: block;
-    width: 100%;
-    max-height: 340px;
-    object-fit: contain;
-    border-radius: 4px;
-  }
 }
 
 /* BibTeX */
@@ -1165,6 +1165,97 @@ a {
   cursor: pointer;
 
   &:hover { color: var(--accent); border-color: var(--accent); }
+}
+
+/* ---------- Teaching and CommLab entries (on the shared timeline) ---------- */
+
+.tl-list {
+  margin-top: 0.5rem;
+}
+
+.entry {
+  .entry__kicker {
+    margin: 0 0 0.3rem;
+    font-family: $mono-font;
+    font-size: 0.74rem;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  .entry__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover { color: var(--accent); }
+    }
+  }
+
+  .entry__arrow {
+    margin-left: 0.45em;
+    font-size: 0.75em;
+    color: var(--faint);
+    transform: rotate(-45deg);
+    transition: color 0.15s ease, transform 0.2s $ease;
+  }
+
+  a:hover .entry__arrow {
+    color: var(--accent);
+    transform: rotate(-45deg) translateX(2px);
+  }
+
+  .entry__text {
+    margin: 0 0 0.45rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .entry__meta {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+
+    .tl__badge {
+      margin: 0 0.5em 0 0;
+    }
+  }
+
+  .entry__meta--mono {
+    font-family: $mono-font;
+    font-size: 0.74rem;
+  }
+
+  .entry__people {
+    margin: 0.7rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 26rem;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0;
+      padding: 0.4rem 0;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      border-top: 1px dashed var(--hair);
+    }
+  }
+
+  .entry__when {
+    font-family: $mono-font;
+    font-size: 0.76rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
 }
 
 /* ---------- News ---------- */

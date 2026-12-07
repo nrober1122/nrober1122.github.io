@@ -1,0 +1,45 @@
+# Writing for the MIT AeroAstro Communication Lab, shown on /commlab/.
+# Entries display in the order listed here (newest first), grouped by year.
+#
+# Fields:
+#   title, date (YYYY-MM-DD), type (commkit | blog), link (the CommLab page),
+#   read_time (minutes), summary
+
+- title: "PhD Thesis Proposals"
+  date: 2025-11-15
+  type: commkit
+  link: https://mitcommlab.mit.edu/aeroastro/commkit/phd-thesis-proposals/
+  read_time: 6
+  summary: >-
+    The PhD thesis proposal is an important step towards earning a PhD.
+    It demonstrates your technical readiness and presents a concrete plan to your committee that shows you have what it takes to conduct PhD research and finish within a specified timeline.
+    This CommKit article serves as a guide towards creating and defending a convincing PhD proposal to help launch your PhD career.
+
+- title: "Technical Demonstrations"
+  date: 2024-11-05
+  type: commkit
+  link: https://mitcommlab.mit.edu/aeroastro/commkit/technical-demonstrations/
+  read_time: 5
+  summary: >-
+    Technical demonstrations are physical experiments performed for an audience to show off some technology or idea.
+    Technical demos can generate excitement about your work for a wide range of audiences, motivating them to take actions such as funding your work, citing your research, or applying to work in your lab.
+    This CommKit article discusses the ins and outs of designing and executing an effective technical demo.
+
+- title: "Applying to Grad School"
+  date: 2023-11-09
+  type: blog
+  link: https://mitcommlab.mit.edu/aeroastro/2023/11/09/applying-to-grad-school/
+  read_time: 5
+  summary: >-
+    Applying for graduate programs can be a daunting task, especially given the variance in what each program requires its applicants to submit.
+    This blog post seeks to guide you through the application process by providing a step-by-step list that summarizes the main components common to most applications.
+
+- title: "Abstracts"
+  date: 2023-10-15
+  type: commkit
+  link: https://mitcommlab.mit.edu/aeroastro/commkit/abstracts/
+  read_time: 5
+  summary: >-
+    An abstract is a short description of a paper or presentation that informs people of its main points.
+    The abstract serves as an advertisement to draw in potential readers/listeners and allow them to make an informed decision about whether they want to read further or attend your presentation.
+    This CommKit article provides a guide to building an effective abstract for a paper or presentation.
