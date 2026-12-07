@@ -1,34 +1,22 @@
 {%- comment -%}
-  One publication entry. Expects `pub` (an item from site.data.publications).
+  One publication entry on the timeline. Expects `pub` (an item from site.data.publications).
 {%- endcomment -%}
 {% include base_path %}
 {% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
-{% assign is_thesis = false %}{% if pub.type contains "thesis" %}{% assign is_thesis = true %}{% endif %}
 
-<article class="pub" id="{{ pub.key }}">
-  <div class="pub__thumb{% unless pub.image %} pub__thumb--empty{% endunless %}">
-    {% if pub.image %}
-      <img src="{{ base_path }}/images/publications/{{ pub.image }}" alt="" loading="lazy">
-    {% else %}
-      <i class="fas {% if is_thesis %}fa-book{% else %}fa-file-alt{% endif %}" aria-hidden="true"></i>
-    {% endif %}
-  </div>
-
+<article class="pub" id="{{ pub.key }}" data-topics="{{ pub.topics | join: '|' }}">
   <div class="pub__body">
     <h3 class="pub__title">{{ pub.title }}</h3>
     <p class="pub__authors">{{ authors }}</p>
 
     <p class="pub__venue">
-      {% if is_thesis %}
-        {% if pub.type == "phdthesis" %}PhD{% else %}SM{% endif %} Thesis, {{ pub.venue }}, {{ pub.year }}
-      {% elsif pub.status == "preprint" %}
-        {{ pub.venue | remove: "arXiv preprint " }}, {{ pub.year }}
-        <span class="pub__status">Preprint</span>
-      {% else %}
-        {{ pub.venue }}, {{ pub.year }}
-        {% if pub.status %}<span class="pub__status">{{ pub.status }}</span>{% endif %}
-      {% endif %}
+      {{ pub.venue | remove: "arXiv preprint " }}
+      {% if pub.type == "phdthesis" %}<span class="pub__status">PhD thesis</span>
+      {% elsif pub.type == "mastersthesis" %}<span class="pub__status">SM thesis</span>
+      {% elsif pub.status %}<span class="pub__status">{{ pub.status }}</span>{% endif %}
     </p>
+
+    {% if pub.topics %}<ul class="pub__topics">{% for t in pub.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
 
     {% if pub.awards %}
       <ul class="pub__awards">
@@ -39,8 +27,18 @@
     {% endif %}
 
     <div class="pub__links">
-      {% if pub.links.paper %}<a class="pub__link" href="{{ pub.links.paper }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>{% endif %}
-      {% if pub.links.arxiv %}<a class="pub__link" href="{{ pub.links.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>{% endif %}
+      {%- comment -%} One "paper" chip: a direct link when there is one source, a small menu when there are both. {%- endcomment -%}
+      {% if pub.links.paper and pub.links.arxiv %}
+        <details class="pub__menu">
+          <summary class="pub__link"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper <i class="fas fa-caret-down pub__caret" aria-hidden="true"></i></summary>
+          <div class="pub__menu-list">
+            <a href="{{ pub.links.paper }}" target="_blank" rel="noopener">publisher</a>
+            <a href="{{ pub.links.arxiv }}" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </details>
+      {% elsif pub.links.paper or pub.links.arxiv %}
+        <a class="pub__link" href="{{ pub.links.paper | default: pub.links.arxiv }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
+      {% endif %}
       {% if pub.links.code %}
         {% if pub.links.code.first %}
           {% for c in pub.links.code %}<a class="pub__link" href="{{ c.url }}" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> {{ c.label }}</a>{% endfor %}
@@ -50,7 +48,8 @@
       {% endif %}
       {% if pub.links.video %}<a class="pub__link" href="{{ pub.links.video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>{% endif %}
       {% if pub.links.website %}<a class="pub__link" href="{{ pub.links.website }}" target="_blank" rel="noopener"><i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>{% endif %}
-      <button class="pub__link pub__cite" type="button" aria-expanded="false" aria-controls="bib-{{ pub.key }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</button>
+      {% if pub.image %}<button class="pub__link pub__toggle" type="button" aria-expanded="false" aria-controls="fig-{{ pub.key }}"><i class="fas fa-image" aria-hidden="true"></i> Figure</button>{% endif %}
+      <button class="pub__link pub__toggle" type="button" aria-expanded="false" aria-controls="bib-{{ pub.key }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</button>
     </div>
 
     {%- capture bib -%}
@@ -82,6 +81,11 @@
   url       = { {{- url -}} },{% endif %}
 }
     {%- endcapture -%}
+    {% if pub.image %}
+    <figure class="pub__fig" id="fig-{{ pub.key }}" hidden>
+      <img data-src="{{ base_path }}/images/publications/{{ pub.image }}" alt="Figure from {{ pub.title | escape }}">
+    </figure>
+    {% endif %}
     <div class="pub__bib" id="bib-{{ pub.key }}" hidden>
       <button class="pub__copy" type="button">copy</button>
       <pre><code>{{ bib | xml_escape }}</code></pre>

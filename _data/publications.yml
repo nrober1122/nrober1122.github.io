@@ -1,9 +1,8 @@
 # Publications shown on /publications/ and in "Recent Publications" on the home page.
 #
-# Entries display in the order listed here (newest first), grouped by:
-#   status: preprint            -> "Pre-prints"
-#   type: phdthesis/mastersthesis -> "Theses"
-#   everything else             -> "Peer-Reviewed Publications"
+# Entries display in the order listed here (newest first), grouped under year
+# headings on a timeline. Topic filter chips come from the `topics` lists; the
+# chip order is set in _pages/publications.md front matter.
 #
 # Fields (only key, title, authors, year, type are required):
 #   key       BibTeX key, also used as the page anchor (#key)
@@ -11,8 +10,10 @@
 #   status    preprint | accepted | to appear   (omit when published)
 #   venue     journal / conference / school name as it should display
 #   volume, number, pages, doi, address   optional BibTeX details
-#   image     file in images/publications/ (omit for a placeholder)
+#   topics    list of topic names (must match the chips in _pages/publications.md)
+#   image     figure in images/publications/, shown by the "figure" toggle
 #   links     paper, arxiv, video, website: URLs; code: URL or list of {label, url}
+#             (paper + arxiv together show as one "paper" chip with a publisher/arXiv menu)
 #   awards    list of strings
 #   hidden    true to keep the entry here but off the website
 
@@ -22,6 +23,7 @@
   venue: "arXiv preprint arXiv:2608.20467"
   year: 2026
   type: article
+  topics: [safety filtering]
   status: preprint
   links:
     arxiv: https://arxiv.org/abs/2608.20467
@@ -31,7 +33,11 @@
   authors: [Nicholas Rober, Alex Rose, Jonathan P. How]
   venue: "IEEE Control Systems Letters (L-CSS)"
   year: 2026
+  volume: "10"
+  pages: "385--390"
+  doi: "10.1109/LCSYS.2026.3694504"
   type: article
+  topics: [safety filtering, neural feedback loops]
   image: rober2026guardian.png
   links:
     paper: https://ieeexplore.ieee.org/abstract/document/11523525
@@ -44,6 +50,7 @@
   school: "Massachusetts Institute of Technology"
   year: 2026
   type: phdthesis
+  topics: [reachability, neural feedback loops, safety filtering]
   links:
     video: https://youtu.be/5QSnSvOgDVw
 
@@ -52,19 +59,30 @@
   authors: [Karan Mahesh, Tyler M. Paine, Max L. Greene, Nicholas Rober, Steven Lee, Sildomar T. Monteiro, Anuradha Annaswamy, Michael R. Benjamin, Jonathan P. How]
   venue: "IEEE Transactions on Control Systems Technology (TCST)"
   year: 2025
+  volume: "33"
+  number: "6"
+  pages: "2334--2349"
+  doi: "10.1109/TCST.2025.3593237"
   type: article
+  topics: [reachability, marine robotics]
   image: mahesh2025safe.png
   links:
+    paper: https://ieeexplore.ieee.org/document/11152616
     arxiv: https://arxiv.org/abs/2410.01038
 
 - key: rober2024constraint
   title: "Constraint-Aware Refinement for Safety Verification of Neural Feedback Loops"
   authors: [Nicholas Rober, Jonathan P. How]
   venue: "IEEE Control Systems Letters (L-CSS)"
-  year: 2025
+  year: 2024
+  volume: "8"
+  pages: "3219--3224"
+  doi: "10.1109/LCSYS.2024.3518912"
   type: article
+  topics: [reachability, neural feedback loops]
   image: rober2024carv.gif
   links:
+    paper: https://ieeexplore.ieee.org/document/10804193
     arxiv: https://arxiv.org/abs/2410.00145
 
 - key: rober2024online
@@ -73,9 +91,12 @@
   venue: "IEEE International Conference on Robotics and Automation (ICRA)"
   year: 2024
   pages: "9939--9945"
+  doi: "10.1109/ICRA57147.2024.10610163"
   type: inproceedings
+  topics: [reachability, marine robotics]
   image: rober2023online.gif
   links:
+    paper: https://ieeexplore.ieee.org/document/10610163
     arxiv: https://arxiv.org/abs/2310.19256
 
 - key: rober2023thesis
@@ -85,8 +106,10 @@
   school: "Massachusetts Institute of Technology"
   year: 2023
   type: mastersthesis
+  topics: [reachability, neural feedback loops]
   image: rober2023thesis.png
   links:
+    paper: https://dspace.mit.edu/entities/publication/75b4a56c-354b-4753-a089-c099157b117b
     code: https://github.com/mit-acl/nn_robustness_analysis
 
 - key: rober2023hybrid
@@ -94,9 +117,13 @@
   authors: [Nicholas Rober, Michael Everett, Songan Zhang, Jonathan P. How]
   venue: "American Control Conference (ACC)"
   year: 2023
+  pages: "3523--3528"
+  doi: "10.23919/ACC55779.2023.10156051"
   type: inproceedings
+  topics: [reachability, neural feedback loops]
   image: rober2023hybrid.png
   links:
+    paper: https://ieeexplore.ieee.org/document/10156051
     arxiv: https://arxiv.org/abs/2210.07918
     code: https://github.com/mit-acl/nn_robustness_analysis
 
@@ -109,8 +136,10 @@
   pages: "108--124"
   doi: "10.1109/OJCSYS.2023.3265901"
   type: article
+  topics: [reachability, neural feedback loops]
   image: rober2023backward.png
   links:
+    paper: https://ieeexplore.ieee.org/document/10097878
     arxiv: https://arxiv.org/abs/2209.14076
     code: https://github.com/mit-acl/nn_robustness_analysis
 
@@ -121,13 +150,16 @@
   year: 2022
   pages: "2897--2904"
   address: "Cancun, Mexico"
+  doi: "10.1109/CDC51059.2022.9992847"
   type: inproceedings
+  topics: [reachability, neural feedback loops]
   image: rober2022backward.png
   awards:
     - "Winner: IEEE Aerospace Controls Technical Committee 2023 Outstanding Student Paper Award"
     - "Runner-Up: Best Paper Award (WFVML 2022)"
   notes: "Also presented at the 1st Workshop on Formal Verification of Machine Learning, ICML 2022."
   links:
+    paper: https://ieeexplore.ieee.org/document/9992847
     arxiv: https://arxiv.org/abs/2204.08319
     code: https://github.com/mit-acl/nn_robustness_analysis
 
@@ -140,6 +172,7 @@
   pages: "110971"
   doi: "10.1016/j.oceaneng.2022.110971"
   type: article
+  topics: [marine robotics]
   image: rober20223d.png
   links:
     paper: https://www.sciencedirect.com/science/article/abs/pii/S0029801822003997
@@ -151,6 +184,7 @@
   venue: "arXiv preprint arXiv:2212.09821"
   year: 2022
   type: article
+  topics: [marine robotics]
   hidden: true
   links:
     arxiv: https://arxiv.org/abs/2212.09821
@@ -165,6 +199,7 @@
   pages: "1345--1355"
   doi: "10.2514/1.G005503"
   type: article
+  topics: [marine robotics]
   image: rober2021three.png
   links:
     paper: https://arc.aiaa.org/doi/abs/10.2514/1.G005503
@@ -178,6 +213,7 @@
   pages: "1678"
   doi: "10.2514/6.2021-1678"
   type: inproceedings
+  topics: [marine robotics]
   image: rober2021geometric.png
   links:
     paper: https://arc.aiaa.org/doi/abs/10.2514/6.2021-1678

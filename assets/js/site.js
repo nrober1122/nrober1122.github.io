@@ -546,27 +546,66 @@
   }
   })();
 
-  /* ---------- Publication BibTeX toggle + copy ---------- */
-  document.querySelectorAll(".pub__cite").forEach(function (btn) {
-    var bib = document.getElementById(btn.getAttribute("aria-controls"));
-    if (!bib) return;
+  /* ---------- Publications: figure/cite toggles, copy, topic filters ---------- */
+  document.querySelectorAll(".pub__toggle").forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel) return;
     btn.addEventListener("click", function () {
-      var open = bib.hidden;
-      bib.hidden = !open;
+      var open = panel.hidden;
+      panel.hidden = !open;
       btn.setAttribute("aria-expanded", String(open));
+      var img = panel.querySelector("img[data-src]");
+      if (open && img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); }
     });
-    var copy = bib.querySelector(".pub__copy");
-    if (copy && navigator.clipboard) {
-      copy.addEventListener("click", function () {
-        navigator.clipboard.writeText(bib.querySelector("code").textContent).then(function () {
-          copy.textContent = "copied";
-          setTimeout(function () { copy.textContent = "copy"; }, 1500);
-        });
-      });
-    } else if (copy) {
-      copy.remove();
-    }
   });
+  // Paper menus: close on outside click, Escape, or after choosing a link.
+  (function () {
+    var menus = document.querySelectorAll(".pub__menu");
+    if (!menus.length) return;
+    var closeAll = function (except) {
+      menus.forEach(function (m) { if (m !== except) m.open = false; });
+    };
+    document.addEventListener("click", function (e) {
+      var m = e.target.closest ? e.target.closest(".pub__menu") : null;
+      closeAll(m);
+      if (m && e.target.closest(".pub__menu-list a")) m.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      menus.forEach(function (m) {
+        if (m.open) { m.open = false; m.querySelector("summary").focus(); }
+      });
+    });
+  })();
+  document.querySelectorAll(".pub__copy").forEach(function (copy) {
+    if (!navigator.clipboard) { copy.remove(); return; }
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(copy.parentNode.querySelector("code").textContent).then(function () {
+        copy.textContent = "copied";
+        setTimeout(function () { copy.textContent = "copy"; }, 1500);
+      });
+    });
+  });
+  (function () {
+    var chips = document.querySelectorAll(".pub-filter");
+    if (!chips.length) return;
+    var years = document.querySelectorAll(".pub-year");
+    var apply = function (topic) {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-topic") === topic)); });
+      years.forEach(function (y) {
+        var any = false;
+        y.querySelectorAll(".pub").forEach(function (p) {
+          var show = !topic || (p.getAttribute("data-topics") || "").split("|").indexOf(topic) !== -1;
+          p.hidden = !show;
+          if (show) { any = true; p.classList.add("is-visible"); }
+        });
+        y.hidden = !any;
+      });
+    };
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () { apply(c.getAttribute("data-topic")); });
+    });
+  })();
 
   /* ---------- Card spotlight (follows cursor) ---------- */
   if (window.matchMedia("(hover: hover)").matches) {

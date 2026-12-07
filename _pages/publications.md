@@ -3,6 +3,8 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+# Filter chips, in display order (must match `topics` in _data/publications.yml).
+topics: [reachability, safety filtering, neural feedback loops, marine robotics]
 # Old per-paper pages (from the previous generator) redirect here.
 redirect_from:
   - /publication/2021-1-rober2021geometric.html
@@ -21,21 +23,22 @@ redirect_from:
 
 {% include base_path %}
 {% assign pubs = site.data.publications | where_exp: "p", "p.hidden != true" %}
-{% assign preprints = pubs | where: "status", "preprint" %}
-{% assign theses = pubs | where_exp: "p", "p.type contains 'thesis'" %}
 
 You can also find my articles on [my Google Scholar profile]({{ site.author.googlescholar }}).
 
-{% if preprints.size > 0 %}
-Pre-prints
-======
-{% for pub in preprints %}{% include publication-single.html %}{% endfor %}
-{% endif %}
+<div class="pub-filters" role="toolbar" aria-label="Filter publications by topic">
+  <button class="pub-filter" type="button" aria-pressed="true" data-topic="">all <span>{{ pubs.size }}</span></button>
+  {% for t in page.topics %}{% assign n = pubs | where_exp: "p", "p.topics contains t" | size %}<button class="pub-filter" type="button" aria-pressed="false" data-topic="{{ t }}">{{ t }} <span>{{ n }}</span></button>{% endfor %}
+</div>
 
-Peer-Reviewed Publications
-======
-{% for pub in pubs %}{% unless pub.status == "preprint" or pub.type contains "thesis" %}{% include publication-single.html %}{% endunless %}{% endfor %}
-
-Theses
-======
-{% for pub in theses %}{% include publication-single.html %}{% endfor %}
+<div class="pub-timeline">
+{% assign years = pubs | group_by: "year" %}
+{% for y in years %}
+  <section class="pub-year">
+    <h2 class="pub-year__label">{{ y.name }}</h2>
+    <div class="pub-year__items">
+      {% for pub in y.items %}{% include publication-single.html %}{% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>
