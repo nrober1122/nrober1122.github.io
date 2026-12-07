@@ -62,6 +62,7 @@ I also spent a summer working on applied robotics with Dr. Patrick Walters at th
 
 <div class="news" markdown="1">
 
+- <span class="news__date">December 2026</span> Our MIT OpenCourseWare course, [The Engineering Student's Guide to Effective Technical Communication](https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/), is now live! Built from the AeroAstro Communication Lab's workshops, it pairs short videos with activities on presentations, figure design, research papers, applications, and more.
 - <span class="news__date">September 2026</span> I joined the University of Pennsylvania as a postdoctoral researcher in the GRASP Lab, working with Professor George Pappas on safety and red-teaming for LLM-enabled robots.
 - <span class="news__date">July 2026</span> I successfully defended my PhD thesis, entitled "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"! Watch my defense here: [Defense Video](https://nrober1122.github.io/defense)
 - <span class="news__date">May 2026</span> Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject

@@ -2,13 +2,18 @@
 # Institutions and their items display in the order listed here (newest first).
 #
 # Institution fields: short (timeline label), name, location, items
-# Item fields: title, role, when, and optionally code (course number)
-#   or people (list of {name, when}) for mentorship.
+# Item fields: title, role, when, and optionally code (course number),
+#   link (course page), or people (list of {name, when}) for mentorship.
 
 - short: MIT
   name: Massachusetts Institute of Technology
   location: Cambridge, MA
   items:
+    - code: RES.16-9960
+      title: "The Engineering Student's Guide to Effective Technical Communication"
+      link: https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/
+      role: instructor
+      when: Spring 2026 (MIT OpenCourseWare)
     - title: "Undergraduate Research Mentorship"
       role: mentor
       people:

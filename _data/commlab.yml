@@ -2,11 +2,22 @@
 # Entries display in the order listed here (newest first), grouped by year.
 #
 # Fields:
-#   title, date (YYYY-MM-DD), type (commkit | blog), link (the CommLab page),
-#   read_time (minutes), summary
+#   title, type (commkit | blog | course), link, summary
+#   date (YYYY-MM-DD), or year + when (e.g. "Spring 2026") when there is no exact date
+#   read_time (minutes, optional), with (co-authors, optional)
+
+- title: "The Engineering Student's Guide to Effective Technical Communication"
+  year: 2026
+  when: Spring 2026
+  type: course
+  link: https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/
+  with: [Evan Kramer, Annika Thomas]
+  summary: >-
+    An MIT OpenCourseWare course (RES.16-9960) adapted from the CommLab's workshops, developed and presented by AeroAstro Communication Lab fellows.
+    It pairs short lecture videos with activities on topics such as presentations, figure design, organizing a research paper, graduate school and fellowship applications, and PhD thesis proposals.
 
 - title: "PhD Thesis Proposals"
-  date: 2025-11-15
+  date: 2025-10-20
   type: commkit
   link: https://mitcommlab.mit.edu/aeroastro/commkit/phd-thesis-proposals/
   read_time: 6
@@ -28,6 +39,7 @@
 - title: "Applying to Grad School"
   date: 2023-11-09
   type: blog
+  with: [Andrew Fishberg, Sydney Dolan]
   link: https://mitcommlab.mit.edu/aeroastro/2023/11/09/applying-to-grad-school/
   read_time: 5
   summary: >-
@@ -35,7 +47,7 @@
     This blog post seeks to guide you through the application process by providing a step-by-step list that summarizes the main components common to most applications.
 
 - title: "Abstracts"
-  date: 2023-10-15
+  date: 2023-10-20
   type: commkit
   link: https://mitcommlab.mit.edu/aeroastro/commkit/abstracts/
   read_time: 5

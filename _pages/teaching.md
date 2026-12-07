@@ -14,7 +14,7 @@ author_profile: true
       {% for item in inst.items %}
       <article class="tl__entry entry">
         {% if item.code %}<p class="entry__kicker">{{ item.code }}</p>{% endif %}
-        <h3 class="entry__title">{{ item.title }}</h3>
+        <h3 class="entry__title">{% if item.link %}<a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.title }}<i class="fas fa-arrow-right entry__arrow" aria-hidden="true"></i></a>{% else %}{{ item.title }}{% endif %}</h3>
         <p class="entry__meta"><span class="tl__badge">{{ item.role }}</span>{% if item.when %} {{ item.when }}{% endif %}</p>
         {% if item.people %}
         <ul class="entry__people">
