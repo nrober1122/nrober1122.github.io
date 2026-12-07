@@ -35,7 +35,7 @@ I am a postdoctoral researcher in the [School of Engineering and Applied Science
 My research seeks to improve **safety** in robotics by studying the intersection of machine learning and control theory.
 At Penn, I focus on safety of robots that use large language models for planning and decision-making, which includes **red-teaming** methods that expose failures before these systems are deployed.
 During my PhD, I used **reachability analysis** to develop methods for certifying safety and synthesizing safety filters for closed-loop systems that use learned components for perception and/or control.
-The ultimate goal of my work is to develop autonomous systems capable of operating safely in uncertain and dynamic environments, such as those shared with humans or other autonomous agents.
+The ultimate goal of my work is to develop learning-enabled autonomous systems capable of operating safely in uncertain and dynamic environments, such as those shared with humans or other autonomous agents.
 
 I received my PhD in 2026 and my SM in 2023 from [MIT's Department of Aeronautics and Astronautics](https://aeroastro.mit.edu/), where I worked in the [Aerospace Controls Lab](https://acl.mit.edu/) with Professor [Jonathan How](https://www.mit.edu/~jhow/).
 Before that, I earned my Bachelor's degree in Mechanical Engineering from the [University of Iowa](https://me.engineering.uiowa.edu/) in 2020, where I studied geometric and adaptive control with Professor [Venanzio Cichella](https://engineering.uiowa.edu/directory/venanzio-cichella) in the [Cooperative Autonomous Systems Lab](https://cichella.lab.uiowa.edu/).
