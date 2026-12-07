@@ -261,47 +261,111 @@
       }
       return sd ? freePoint(MARGIN + 20, sd.x0, sd.x1) : freePoint(MARGIN + 20);
     };
+    // Robots per obstacle on a side (lower = room for more robots).
+    var crowding = function (sd) {
+      var nb = robots.filter(function (q) { return sideOf(q.x) === sd; }).length;
+      var no = obstacles.filter(function (o) { return inSide(o.x, sd); }).length;
+      return no ? nb / no : Infinity;
+    };
     var pickGoal = function (bot) {
       if (!sides.length) return rawGoal(bot, null);
       var home = sideOf(bot.x);
-      var target = home && Math.random() >= CROSS_P ? home : pickSide(home);
+      // Cross more readily from a crowded side to a sparser one, and rarely
+      // the other way, so robots stay spread in proportion to obstacles.
+      var p = CROSS_P;
+      if (home) {
+        var other = pickSide(home);
+        if (other !== home) p = crowding(home) > crowding(other) + 0.35 ? 0.3 : 0.03;
+      }
+      var target = home && Math.random() >= p ? home : pickSide(home);
       return rawGoal(bot, target);
     };
 
+    // Obstacles are placed per region (each side of the title, or the whole
+    // hero on narrow screens), with a count proportional to that region's
+    // usable area, so every side gets its share and wide screens stay busy.
+    // Centers stay far enough from the hero's edges that robots can pass on
+    // either side, and best-candidate sampling spreads them out evenly.
+    var AREA_PER_OBSTACLE = 55000, MAX_OBSTACLES = 16;
     var layout = function () {
       var small = W < 720;
-      // Scatter obstacles with density proportional to hero area. Rejection
-      // sampling keeps them off the key text/portrait and leaves a passage
-      // wide enough for a robot between any two of them.
+      computeSides();
+      computeHidden();
       var clear = keepClear();
-      var target = Math.max(3, Math.min(6, Math.round((W * H) / 120000)));
       var passage = 2 * (ROBOT_R + MARGIN) + 10;
-      obstacles = [];
-      for (var tries = 0; tries < 900 && obstacles.length < target; tries++) {
-        var r = rand(9, small ? 18 : 26);
-        var x = rand(r + 6, W - r - 6), y = rand(r + 6, H - r - 6);
-        var ok = clear.every(function (b) {
+      var rmax = small ? 18 : 26;
+      var edge = function (r) { return r + MARGIN + 2 * ROBOT_R + (small ? 10 : 24); };
+      var regions = sides.length ? sides.map(function (sd) { return { x0: sd.x0, x1: sd.x1, sd: sd }; })
+                                 : [{ x0: 0, x1: W, sd: null }];
+      var validAt = function (x, y, r, reg) {
+        var e = edge(r);
+        if (x < reg.x0 || x > reg.x1 || x < e || x > W - e || y < e || y > H - e) return false;
+        return clear.every(function (b) {
           var cx = Math.max(b.x0, Math.min(x, b.x1)), cy = Math.max(b.y0, Math.min(y, b.y1));
           return Math.hypot(x - cx, y - cy) > r + MARGIN;
         });
-        for (var j = 0; ok && j < obstacles.length; j++) {
-          var o = obstacles[j];
-          if (Math.hypot(x - o.x, y - o.y) < r + o.r + 2 * MARGIN + passage) ok = false;
+      };
+      // Usable area of each region, estimated by sampling.
+      regions.forEach(function (reg) {
+        var hits = 0, N = 160;
+        for (var s = 0; s < N; s++) if (validAt(rand(reg.x0, reg.x1), rand(0, H), 16, reg)) hits++;
+        var area = (hits / N) * (reg.x1 - reg.x0) * H;
+        reg.target = hits ? Math.max(reg.x1 - reg.x0 >= 220 ? 2 : 1, Math.round(area / AREA_PER_OBSTACLE + 0.3)) : 0;
+        reg.count = 0;
+      });
+      var total = regions.reduce(function (t, reg) { return t + reg.target; }, 0);
+      if (total > MAX_OBSTACLES) {
+        regions.forEach(function (reg) {
+          reg.target = Math.max(reg.target ? 1 : 0, Math.round(reg.target * MAX_OBSTACLES / total));
+        });
+      }
+      obstacles = [];
+      regions.forEach(function (reg) {
+        for (var k = 0; k < reg.target; k++) {
+          var best = null, bestScore = -1;
+          for (var c = 0, found = 0; c < 400 && found < 24; c++) {
+            var r = rand(9, rmax);
+            var x = rand(reg.x0, reg.x1), y = rand(0, H);
+            if (!validAt(x, y, r, reg)) continue;
+            var ok = true, score = Infinity;
+            for (var j = 0; j < obstacles.length; j++) {
+              var o = obstacles[j], d = Math.hypot(x - o.x, y - o.y);
+              if (d < r + o.r + 2 * MARGIN + passage) { ok = false; break; }
+              score = Math.min(score, d - r - o.r);
+            }
+            if (!ok) continue;
+            found++;
+            if (score > bestScore) { bestScore = score; best = { x: x, y: y, r: r }; }
+          }
+          if (!best) break;
+          obstacles.push(best);
+          reg.count++;
         }
-        if (ok) obstacles.push({ x: x, y: y, r: r });
-      }
-      computeSides();
-      computeHidden();
-      var n = small ? 3 : 4;
+      });
+      // Robots scale with width and are shared out by obstacle count (largest
+      // remainder), so no side ends up crowded with nothing to avoid.
+      var n = small ? 3 : Math.max(4, Math.min(6, Math.round(W / 340)));
+      var withObs = regions.filter(function (reg) { return reg.count; });
+      if (!withObs.length) withObs = regions;
+      var nObs = withObs.reduce(function (t, reg) { return t + (reg.count || 1); }, 0);
+      var assigned = 0;
+      withObs.forEach(function (reg) {
+        reg.exact = n * (reg.count || 1) / nObs;
+        reg.bots = Math.max(1, Math.floor(reg.exact));
+        assigned += reg.bots;
+      });
+      withObs.slice().sort(function (a, b) { return (b.exact - b.bots) - (a.exact - a.bots); })
+        .forEach(function (reg) { if (assigned < n) { reg.bots++; assigned++; } });
       robots = [];
-      for (var i = 0; i < n; i++) {
-        var sd = sides.length ? pickSide(null) : null;
-        var p = sd ? freePoint(MARGIN + 20, sd.x0, sd.x1) : freePoint(MARGIN + 20);
-        var bot = { x: p.x, y: p.y, th: rand(0, 6.28), goal: null,
-                    trail: [], active: 0, nom: { x: 0, y: 0 }, u: { x: 0, y: 0 }, stuck: 0, boost: 1 };
-        bot.goal = pickGoal(bot);
-        robots.push(bot);
-      }
+      withObs.forEach(function (reg) {
+        for (var i = 0; i < reg.bots; i++) {
+          var p = freePoint(MARGIN + 20, Math.max(40, reg.x0), Math.min(W - 40, reg.x1));
+          var bot = { x: p.x, y: p.y, th: rand(0, 6.28), goal: null,
+                      trail: [], active: 0, nom: { x: 0, y: 0 }, u: { x: 0, y: 0 }, stuck: 0, boost: 1 };
+          bot.goal = pickGoal(bot);
+          robots.push(bot);
+        }
+      });
     };
 
     var resize = function () {
