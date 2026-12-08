@@ -1053,7 +1053,8 @@ a {
 
 .pub a.pub__link,
 .pub button.pub__link,
-.pub summary.pub__link {
+.pub summary.pub__link,
+.proj-head a.pub__link {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
@@ -1183,6 +1184,132 @@ a {
   cursor: pointer;
 
   &:hover { color: var(--accent); border-color: var(--accent); }
+}
+
+/* ---------- Project pages (_projects, _layouts/project.html) ---------- */
+
+.proj-head {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--hair);
+}
+
+.proj-head__venue {
+  margin: 0 0 0.9rem;
+  font-family: $mono-font;
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.proj-head__title {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.proj-head__subtitle {
+  margin: 0.6rem 0 0;
+  font-family: $display-font;
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  letter-spacing: -0.01em;
+}
+
+.proj-head__authors {
+  margin: 1.25rem 0 0;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.proj-head__affil {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.proj-head__links {
+  margin-top: 1.25rem;
+
+  a.pub__link {
+    font-size: 0.8rem;
+    padding: 0.35em 0.85em;
+  }
+}
+
+.proj-body {
+  > h2:first-of-type { margin-top: 2.5rem; }
+
+  .pub__bib { margin-top: 0; }
+}
+
+/* Figures sit on white so transparent plots read in dark mode too. */
+.proj-fig {
+  margin: 2rem 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.75rem;
+    background: var(--thumb-bg);
+    border: 1px solid var(--hair);
+    border-radius: $radius;
+  }
+
+  figcaption {
+    margin-top: 0.7rem;
+    font-family: $body-font;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+
+    strong { color: var(--ink-soft); font-weight: 600; }
+  }
+}
+
+.proj-fig--teaser {
+  margin-top: 0;
+
+  img {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  figcaption { text-align: center; }
+}
+
+.proj-fig__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proj-steps {
+  padding-left: 1.25rem;
+
+  li { margin-bottom: 0.6rem; }
+  li::marker { font-family: $mono-font; color: var(--accent); }
+}
+
+.proj-back {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hair);
+}
+
+:root[data-theme="dark"] .proj-fig img {
+  filter: brightness(0.92);
 }
 
 /* ---------- Teaching and CommLab entries (on the shared timeline) ---------- */

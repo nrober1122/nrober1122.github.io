@@ -12,6 +12,7 @@
 #   volume, number, pages, doi, address   optional BibTeX details
 #   topics    list of topic names (must match the chips in _pages/publications.md)
 #   links     paper, arxiv, video, website: URLs; code: URL or list of {label, url}
+#             (website may be a site path like /projects/guardian/ for a page in _projects/)
 #             (paper + arxiv together show as one "paper" chip with a publisher/arXiv menu)
 #   awards    list of strings
 #   hidden    true to keep the entry here but off the website
@@ -52,6 +53,8 @@
   links:
     paper: https://ieeexplore.ieee.org/abstract/document/11523525
     arxiv: https://arxiv.org/abs/2602.06026
+    code: https://github.com/mit-acl/guardian
+    website: /projects/guardian/
 
 - key: rober2026phdthesis
   title: "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"

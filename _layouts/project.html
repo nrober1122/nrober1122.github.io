@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- comment -%}
+  Project page for one paper. Front matter: `pub_key` (the entry's key in _data/publications.yml),
+  optional `affiliations` (one line under the authors) and `short_title` (the big heading; defaults
+  to the paper title). Title, authors, venue, links and BibTeX all come from the publications entry,
+  so the page body only holds what is specific to the project (figures, abstract, results).
+{%- endcomment -%}
+{% include base_path %}
+{% assign pub = site.data.publications | where: "key", page.pub_key | first %}
+{% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
+
+<main id="main" class="wrap page-main" role="main">
+  <article class="proj">
+    <header class="proj-head">
+      <p class="proj-head__venue">
+        {% if pub.status == "preprint" %}Preprint{% else %}{{ pub.venue }}{% endif %} &middot; {{ pub.year }}
+        {% for award in pub.awards %}<span class="pub__status">{{ award }}</span>{% endfor %}
+      </p>
+      <h1 class="proj-head__title">{{ page.short_title | default: pub.title }}</h1>
+      {% if page.short_title %}<p class="proj-head__subtitle">{{ pub.title | remove_first: page.short_title | remove_first: ":" | strip }}</p>{% endif %}
+      <p class="proj-head__authors">{{ authors }}</p>
+      {% if page.affiliations %}<p class="proj-head__affil">{{ page.affiliations }}</p>{% endif %}
+
+      <div class="pub__links proj-head__links">
+        {% if pub.links.paper %}<a class="pub__link" href="{{ pub.links.paper }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>{% endif %}
+        {% if pub.links.arxiv %}<a class="pub__link" href="{{ pub.links.arxiv }}" target="_blank" rel="noopener"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>{% endif %}
+        {% if pub.links.code %}
+          {% if pub.links.code.first %}
+            {% for c in pub.links.code %}<a class="pub__link" href="{{ c.url }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> {{ c.label }}</a>{% endfor %}
+          {% else %}
+            <a class="pub__link" href="{{ pub.links.code }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+          {% endif %}
+        {% endif %}
+        {% if pub.links.video %}<a class="pub__link" href="{{ pub.links.video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>{% endif %}
+        <a class="pub__link" href="#citation"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</a>
+      </div>
+    </header>
+
+    <section class="prose proj-body">
+      {{ content }}
+
+      <h2 id="citation">Citation</h2>
+      {% include pub-bibtex.html pub=pub %}
+    </section>
+
+    <p class="proj-back"><a class="text-link" href="{{ base_path }}/publications/#{{ pub.key }}">All publications</a></p>
+  </article>
+</main>

@@ -1,0 +1,37 @@
+{%- comment -%}
+  BibTeX block for one publication, built from its fields.
+  Expects `pub` (an item from site.data.publications); pass hidden=true to start collapsed.
+{%- endcomment -%}
+    {%- capture bib -%}
+{%- case include.pub.type -%}
+{%- when "inproceedings" %}@inproceedings{{ "{" }}{{ include.pub.key }},
+  title     = { {{- include.pub.title -}} },
+  author    = { {{- include.pub.authors | join: " and " -}} },
+  booktitle = { {{- include.pub.venue -}} },
+{%- when "phdthesis" or "mastersthesis" %}@{{ include.pub.type }}{{ "{" }}{{ include.pub.key }},
+  title     = { {{- include.pub.title -}} },
+  author    = { {{- include.pub.authors | join: " and " -}} },
+  school    = { {{- include.pub.school | default: include.pub.venue -}} },
+{%- else %}@article{{ "{" }}{{ include.pub.key }},
+  title     = { {{- include.pub.title -}} },
+  author    = { {{- include.pub.authors | join: " and " -}} },
+  journal   = { {{- include.pub.venue -}} },
+{%- endcase %}
+  year      = { {{- include.pub.year -}} },
+{%- if include.pub.volume %}
+  volume    = { {{- include.pub.volume -}} },{% endif %}
+{%- if include.pub.number %}
+  number    = { {{- include.pub.number -}} },{% endif %}
+{%- if include.pub.pages %}
+  pages     = { {{- include.pub.pages -}} },{% endif %}
+{%- if include.pub.doi %}
+  doi       = { {{- include.pub.doi -}} },{% endif %}
+{%- assign url = include.pub.links.paper | default: include.pub.links.arxiv -%}
+{%- if url %}
+  url       = { {{- url -}} },{% endif %}
+}
+    {%- endcapture -%}
+    <div class="pub__bib" id="bib-{{ include.pub.key }}"{% if include.hidden %} hidden{% endif %}>
+      <button class="pub__copy" type="button">copy</button>
+      <pre><code>{{ bib | xml_escape }}</code></pre>
+    </div>

@@ -2,6 +2,8 @@
 {% include base_path %}
 {% capture fallback %}{{ base_path }}/publications/#{{ pub.key }}{% endcapture %}
 {% assign href = pub.links.paper | default: pub.links.arxiv | default: fallback %}
+{%- comment -%} A project page on this site takes precedence over the paper link. {%- endcomment -%}
+{% if pub.links.website %}{% unless pub.links.website contains "://" %}{% capture href %}{{ base_path }}{{ pub.links.website }}{% endcapture %}{% endunless %}{% endif %}
 {% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
 <li class="pubc">
   <span class="pubc__year">{{ pub.year }}</span>

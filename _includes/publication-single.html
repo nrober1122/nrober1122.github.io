@@ -47,42 +47,10 @@
         {% endif %}
       {% endif %}
       {% if pub.links.video %}<a class="pub__link" href="{{ pub.links.video }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Video</a>{% endif %}
-      {% if pub.links.website %}<a class="pub__link" href="{{ pub.links.website }}" target="_blank" rel="noopener"><i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>{% endif %}
+      {% if pub.links.website %}{% if pub.links.website contains "://" %}<a class="pub__link" href="{{ pub.links.website }}" target="_blank" rel="noopener">{% else %}<a class="pub__link" href="{{ base_path }}{{ pub.links.website }}">{% endif %}<i class="fas fa-globe-americas" aria-hidden="true"></i> Website</a>{% endif %}
       <button class="pub__link pub__toggle" type="button" aria-expanded="false" aria-controls="bib-{{ pub.key }}"><i class="fas fa-quote-right" aria-hidden="true"></i> Cite</button>
     </div>
 
-    {%- capture bib -%}
-{%- case pub.type -%}
-{%- when "inproceedings" %}@inproceedings{{ "{" }}{{ pub.key }},
-  title     = { {{- pub.title -}} },
-  author    = { {{- pub.authors | join: " and " -}} },
-  booktitle = { {{- pub.venue -}} },
-{%- when "phdthesis" or "mastersthesis" %}@{{ pub.type }}{{ "{" }}{{ pub.key }},
-  title     = { {{- pub.title -}} },
-  author    = { {{- pub.authors | join: " and " -}} },
-  school    = { {{- pub.school | default: pub.venue -}} },
-{%- else %}@article{{ "{" }}{{ pub.key }},
-  title     = { {{- pub.title -}} },
-  author    = { {{- pub.authors | join: " and " -}} },
-  journal   = { {{- pub.venue -}} },
-{%- endcase %}
-  year      = { {{- pub.year -}} },
-{%- if pub.volume %}
-  volume    = { {{- pub.volume -}} },{% endif %}
-{%- if pub.number %}
-  number    = { {{- pub.number -}} },{% endif %}
-{%- if pub.pages %}
-  pages     = { {{- pub.pages -}} },{% endif %}
-{%- if pub.doi %}
-  doi       = { {{- pub.doi -}} },{% endif %}
-{%- assign url = pub.links.paper | default: pub.links.arxiv -%}
-{%- if url %}
-  url       = { {{- url -}} },{% endif %}
-}
-    {%- endcapture -%}
-    <div class="pub__bib" id="bib-{{ pub.key }}" hidden>
-      <button class="pub__copy" type="button">copy</button>
-      <pre><code>{{ bib | xml_escape }}</code></pre>
-    </div>
+    {% include pub-bibtex.html pub=pub hidden=true %}
   </div>
 </article>
