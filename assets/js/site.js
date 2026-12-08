@@ -151,23 +151,14 @@
     var rand = function (a, b) { return a + Math.random() * (b - a); };
     var rgba = function (c, a) { return "rgba(" + c + "," + a + ")"; };
 
-    // Regions covered by the portrait: robots may pass behind it, but goals
-    // never sit there because the action would be invisible.
-    var hidden = [];
-    var computeHidden = function () {
-      var el = hero.querySelector(".hero__portrait");
-      hidden = [];
-      if (!el) return;
-      var cr = canvas.getBoundingClientRect(), r = el.getBoundingClientRect();
-      hidden.push({ x0: r.left - cr.left - 22, y0: r.top - cr.top - 22,
-                    x1: r.right - cr.left + 22, y1: r.bottom - cr.top + 22 });
-    };
-    var hiddenAt = function (x, y) {
-      for (var i = 0; i < hidden.length; i++) {
-        var b = hidden[i];
-        if (x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) return true;
-      }
-      return false;
+    // The (circular) profile picture is an obstacle like the others.
+    var portraitObstacle = function () {
+      var img = hero.querySelector(".hero__portrait img");
+      if (!img) return null;
+      var cr = canvas.getBoundingClientRect(), r = img.getBoundingClientRect();
+      if (!r.width) return null;
+      return { x: r.left - cr.left + r.width / 2, y: r.top - cr.top + r.height / 2,
+               r: Math.min(r.width, r.height) / 2, portrait: true };
     };
 
     // New goals are not placed under the cursor's keep-out region.
@@ -186,7 +177,7 @@
     var freePoint = function (pad, xmin, xmax) {
       var lo = xmin == null ? 40 : xmin, hi = xmax == null ? W - 40 : xmax;
       for (var tries = 0; tries < 60; tries++) {
-        var x = rand(lo, hi), y = rand(30, H - 30), ok = !hiddenAt(x, y) && !nearCursor(x, y);
+        var x = rand(lo, hi), y = rand(30, H - 30), ok = !nearCursor(x, y);
         for (var i = 0; ok && i < obstacles.length; i++) {
           var o = obstacles[i];
           if (Math.hypot(x - o.x, y - o.y) < o.r + pad) ok = false;
@@ -196,10 +187,12 @@
       return { x: (lo + hi) / 2, y: H * 0.5 };
     };
 
-    // Rectangles (canvas coordinates) that obstacles must not cover.
+    // Rectangles (canvas coordinates) that obstacles must not cover. The
+    // portrait is itself an obstacle, so the usual spacing rule keeps the
+    // others clear of it.
     var keepClear = function () {
       var cr = canvas.getBoundingClientRect();
-      return [".hero__status", ".hero__name", ".hero__type", ".hero__links", ".hero__portrait"].map(function (sel) {
+      return [".hero__status", ".hero__name", ".hero__type", ".hero__links"].map(function (sel) {
         var el = hero.querySelector(sel);
         if (!el) return null;
         var r = el.getBoundingClientRect();
@@ -247,7 +240,7 @@
     var BEHIND_P = 0.6;
     var isFree = function (x, y, pad) {
       if (x < 30 || x > W - 30 || y < 24 || y > H - 24) return false;
-      if (hiddenAt(x, y) || nearCursor(x, y)) return false;
+      if (nearCursor(x, y)) return false;
       for (var i = 0; i < obstacles.length; i++) {
         var o = obstacles[i];
         if (Math.hypot(x - o.x, y - o.y) < o.r + pad) return false;
@@ -303,7 +296,6 @@
     var layout = function () {
       var small = W < 720;
       computeSides();
-      computeHidden();
       var clear = keepClear();
       var passage = 2 * (ROBOT_R + MARGIN) + 10;
       var rmax = small ? 18 : 26;
@@ -333,6 +325,11 @@
         });
       }
       obstacles = [];
+      var pic = portraitObstacle();
+      if (pic) {
+        obstacles.push(pic);
+        regions.forEach(function (reg) { if (pic.x >= reg.x0 && pic.x <= reg.x1) reg.count++; });
+      }
       regions.forEach(function (reg) {
         for (var k = 0; k < reg.target; k++) {
           var best = null, bestScore = -1;
@@ -483,12 +480,14 @@
 
       // Obstacles with dashed keep-out boundary.
       obstacles.forEach(function (o) {
-        ctx.beginPath();
-        ctx.arc(o.x, o.y, o.r, 0, 6.2832);
-        ctx.fillStyle = rgba(col.base, 0.07 * gain);
-        ctx.fill();
-        ctx.strokeStyle = rgba(col.base, 0.4 * gain);
-        ctx.stroke();
+        if (!o.portrait) {   // the image itself is the portrait's body
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r, 0, 6.2832);
+          ctx.fillStyle = rgba(col.base, 0.07 * gain);
+          ctx.fill();
+          ctx.strokeStyle = rgba(col.base, 0.4 * gain);
+          ctx.stroke();
+        }
         ctx.setLineDash([3, 4]);
         ctx.beginPath();
         ctx.arc(o.x, o.y, o.r + MARGIN, 0, 6.2832);
