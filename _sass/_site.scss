@@ -776,6 +776,12 @@ a {
   color: var(--muted);
 }
 
+.pubc__ref {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--accent);
+}
+
 .prose a.pubc__title {
   font-family: $display-font;
   font-size: 1rem;
@@ -982,6 +988,15 @@ a {
 
 .pub .pub__venue {
   font-style: italic;
+}
+
+.pub .pub__ref {
+  margin-right: 0.5em;
+  font-family: $mono-font;
+  font-size: 0.8em;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .pub__me {

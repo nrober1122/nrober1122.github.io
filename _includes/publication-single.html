@@ -9,7 +9,9 @@
     <h3 class="pub__title">{{ pub.title }}</h3>
     <p class="pub__authors">{{ authors }}</p>
 
+    {% include pub-ref.html %}
     <p class="pub__venue">
+      <span class="pub__ref" title="Reference ID">{{ pub_ref }}</span>
       {{ pub.venue | remove: "arXiv preprint " }}
       {% if pub.type == "phdthesis" %}<span class="pub__status">PhD thesis</span>
       {% elsif pub.type == "mastersthesis" %}<span class="pub__status">SM thesis</span>

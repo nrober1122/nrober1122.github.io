@@ -35,7 +35,7 @@ redirect_from:
     <h2>Publications</h2>
     <ul class="pubc-list">
       {% for pub in site.data.publications %}
-        {% unless pub.hidden or pub.type == "phdthesis" or pub.type == "mastersthesis" %}{% include pub-compact.html %}{% endunless %}
+        {% unless pub.hidden or pub.type == "phdthesis" or pub.type == "mastersthesis" %}{% include pub-compact.html ref=true %}{% endunless %}
       {% endfor %}
     </ul>
     <p><a class="text-link" href="{{ base_path }}/publications/">All publications with links and BibTeX</a></p>

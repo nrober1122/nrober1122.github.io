@@ -1,4 +1,4 @@
-{%- comment -%} Compact publication row for the home page. Expects `pub`. {%- endcomment -%}
+{%- comment -%} Compact publication row (home page, HTML CV). Expects `pub`; pass ref=true to show its reference ID (J1, C1, ...). {%- endcomment -%}
 {% include base_path %}
 {% capture fallback %}{{ base_path }}/publications/#{{ pub.key }}{% endcapture %}
 {% assign href = pub.links.paper | default: pub.links.arxiv | default: fallback %}
@@ -6,7 +6,8 @@
 {% if pub.links.website %}{% unless pub.links.website contains "://" %}{% capture href %}{{ base_path }}{{ pub.links.website }}{% endcapture %}{% endunless %}{% endif %}
 {% assign authors = pub.authors | join: ", " | replace_first: 'Nicholas Rober', '<span class="pub__me">Nicholas Rober</span>' %}
 <li class="pubc">
-  <span class="pubc__year">{{ pub.year }}</span>
+  {% if include.ref %}{% include pub-ref.html %}{% endif %}
+  <span class="pubc__year">{{ pub.year }}{% if include.ref %}<span class="pubc__ref" title="Reference ID">{{ pub_ref }}</span>{% endif %}</span>
   <div>
     <a class="pubc__title" href="{{ href }}">{{ pub.title }}</a>
     <div class="pubc__meta">{{ authors }} &middot; <i>{% if pub.status == "preprint" %}Preprint{% else %}{{ pub.venue }}{% endif %}</i></div>

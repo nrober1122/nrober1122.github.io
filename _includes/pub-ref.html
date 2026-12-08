@@ -1,0 +1,18 @@
+{%- comment -%}
+  Sets `pub_ref` to the publication's reference ID (J1, C1, P1, T1), matching the PDF CV.
+  Expects `pub`. Prefix: P = preprint, T = thesis, J = article, C = inproceedings.
+  Numbered oldest = 1 within each prefix, counting non-hidden entries in
+  _data/publications.yml (which is ordered newest first), so a preprint that gets
+  published moves to J/C and the remaining preprints renumber.
+{%- endcomment -%}
+{%- capture pub_ref_kind -%}{% if pub.status == "preprint" %}P{% elsif pub.type == "phdthesis" or pub.type == "mastersthesis" %}T{% elsif pub.type == "inproceedings" %}C{% else %}J{% endif %}{%- endcapture -%}
+{%- assign pub_ref_n = 0 -%}
+{%- assign pub_ref_counting = false -%}
+{%- for other in site.data.publications -%}
+  {%- if other.key == pub.key -%}{%- assign pub_ref_counting = true -%}{%- endif -%}
+  {%- if pub_ref_counting and other.hidden != true -%}
+    {%- capture other_kind -%}{% if other.status == "preprint" %}P{% elsif other.type == "phdthesis" or other.type == "mastersthesis" %}T{% elsif other.type == "inproceedings" %}C{% else %}J{% endif %}{%- endcapture -%}
+    {%- if other_kind == pub_ref_kind -%}{%- assign pub_ref_n = pub_ref_n | plus: 1 -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign pub_ref = pub_ref_kind | append: pub_ref_n -%}
