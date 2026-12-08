@@ -106,6 +106,7 @@ body {
 }
 
 ::selection {
+  color: var(--ink);
   background: var(--accent-soft);
 }
 

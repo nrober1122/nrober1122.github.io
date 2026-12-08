@@ -18,7 +18,7 @@ author_profile: true
         <p class="entry__meta"><span class="tl__badge">{{ item.role }}</span>{% if item.when %} {{ item.when }}{% endif %}</p>
         {% if item.people %}
         <ul class="entry__people">
-          {% for p in item.people %}<li><span>{{ p.name }}</span><span class="entry__when">{{ p.when }}</span></li>{% endfor %}
+          {% for p in item.people %}<li><span>{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</span><span class="entry__when">{{ p.when }}</span></li>{% endfor %}
         </ul>
         {% endif %}
       </article>

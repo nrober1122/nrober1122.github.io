@@ -17,9 +17,9 @@
     - title: "Undergraduate Research Mentorship"
       role: mentor
       people:
-        - {name: Dylan Gaillard, when: Fall 2024 – Summer 2026}
-        - {name: Ryosei Tanakamaru, when: Summer 2025 – Summer 2026}
-        - {name: Luana Rampelotti, when: Summer 2025}
+        - {name: Dylan Gaillard, link: "https://www.linkedin.com/in/dylangaillard/", when: Fall 2024 – Summer 2026}
+        - {name: Ryosei Tanakamaru, link: "https://www.linkedin.com/in/ryosei-tanakamaru/", when: Summer 2025 – Summer 2026}
+        - {name: Luana Rampelotti, link: "https://www.linkedin.com/in/luana-rampelotti/", when: Summer 2025}
 
 - short: Northeastern
   name: Northeastern University
