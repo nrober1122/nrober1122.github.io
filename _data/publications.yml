@@ -16,6 +16,18 @@
 #   awards    list of strings
 #   hidden    true to keep the entry here but off the website
 
+- key: zhang2026physicalharm
+  title: "PhysicalHarm: Safety Testing of Foundation Models for Robotics"
+  authors: [Hangtao Zhang, Nicholas Rober, Sunggun Lee, Zachary Ravichandran, Hamed Hassani, George J. Pappas]
+  venue: "arXiv preprint arXiv:2612.10080"
+  year: 2026
+  type: article
+  topics: [LLM safety]
+  status: preprint
+  links:
+    arxiv: https://arxiv.org/abs/2612.10080
+    website: https://physicalharm.pages.dev/
+
 - key: rober2026nmrcbf
   title: "Learning-Based Measurement-Robust Control Barrier Functions for Obstacle Avoidance under State Estimation Error"
   authors: [Nicholas Rober, Yixuan Jia, Jonathan P. How]

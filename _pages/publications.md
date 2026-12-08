@@ -4,7 +4,7 @@ title: "Publications"
 permalink: /publications/
 author_profile: true
 # Filter chips, in display order (must match `topics` in _data/publications.yml).
-topics: [reachability, safety filtering, neural feedback loops, marine robotics]
+topics: [LLM safety, reachability, safety filtering, neural feedback loops, marine robotics]
 # Old per-paper pages (from the previous generator) redirect here.
 redirect_from:
   - /publication/2021-1-rober2021geometric.html

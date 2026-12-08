@@ -6,6 +6,8 @@ permalink: /archived-news/
 
 <div class="news" markdown="1">
 
+- <span class="news__date">May 2026</span> Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
+to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS and will be presented at CDC in December.
 - <span class="news__date">February 2026</span> We submitted our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
 to Adversarial Attacks](https://arxiv.org/abs/2602.06026) to L-CSS/CDC 2026.
 - <span class="news__date">July 2025</span> I presented our work [Constraint-Aware Refinement for Safety Verification of Neural Feedback Loops](https://arxiv.org/abs/2410.00145) at ACC 2025 in Denver, CO.

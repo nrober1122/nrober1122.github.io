@@ -63,11 +63,11 @@ I also spent a summer working on applied robotics with Dr. Patrick Walters at th
 
 <div class="news" markdown="1">
 
-- <span class="news__date">December 2026</span> Our MIT OpenCourseWare course, [The Engineering Student's Guide to Effective Technical Communication](https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/), is now live! Built from the AeroAstro Communication Lab's workshops, it pairs short videos with activities on presentations, figure design, research papers, applications, and more.
+- <span class="news__date">December 2026</span> The [PhysicalHarm leaderboard](https://physicalharm.pages.dev/) is live! PhysicalHarm is an open benchmark that tests whether LLM agents and VLA policies refuse harmful commands on simulated robots while still carrying out safe ones, and new models, attacks, and defenses are welcome. Read more in our [arXiv paper](https://arxiv.org/abs/2612.10080).
+- <span class="news__date">December 2026</span> I will be presenting our work [GUARDIAN: Safety Filtering for Systems with Perception Models Under Adversarial Attack](https://arxiv.org/abs/2602.06026) at CDC in Honolulu on December 18. If you are attending, come find me to chat!
+- <span class="news__date">November 2026</span> Our MIT OpenCourseWare course, [The Engineering Student's Guide to Effective Technical Communication](https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/), is now live! Built from the AeroAstro Communication Lab's workshops, it pairs short videos with activities on presentations, figure design, research papers, applications, and more.
 - <span class="news__date">September 2026</span> I joined the University of Pennsylvania as a postdoctoral researcher in the GRASP Lab, working with Professor George Pappas on safety and red-teaming for LLM-enabled robots.
 - <span class="news__date">July 2026</span> I successfully defended my PhD thesis, entitled "Reachability-Based Safety Assurances for Neural Feedback Loops with Bounded Uncertainty"! Watch my defense here: [Defense Video](https://nrober1122.github.io/defense)
-- <span class="news__date">May 2026</span> Our work [GUARDIAN: Safety Filtering for Systems with Perception Models Subject
-to Adversarial Attacks](https://arxiv.org/abs/2602.06026) was published in L-CSS and will be presented at CDC in December.
 
 </div>
 
