@@ -32,11 +32,11 @@
 - key: rober2026nmrcbf
   title: "Learning-Based Measurement-Robust Control Barrier Functions for Obstacle Avoidance under State Estimation Error"
   authors: [Nicholas Rober, Yixuan Jia, Jonathan P. How]
-  venue: "arXiv preprint arXiv:2608.20467"
+  venue: "IEEE Robotics and Automation Letters (RA-L)"
   year: 2026
   type: article
   topics: [safety filtering]
-  status: preprint
+  status: accepted
   links:
     arxiv: https://arxiv.org/abs/2608.20467
 
