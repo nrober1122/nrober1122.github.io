@@ -18,6 +18,8 @@ $shadow: var(--shadow);
   color-scheme: dark;
   --ink: #e6edf3;
   --ink-soft: #b3bdc8;
+  --body: var(--ink-soft);  /* softer than headings so bold text stands out */
+  --strong: #fff;
   --muted: #8591a0;
   --hair: #232b35;
   --hair-strong: #33404d;
@@ -42,6 +44,8 @@ $shadow: var(--shadow);
   color-scheme: light;
   --ink: #{$ink};
   --ink-soft: #{$ink-soft};
+  --body: var(--ink);
+  --strong: var(--ink);
   --muted: #{$muted};
   --hair: #{$hair};
   --hair-strong: #{darken($hair, 8%)};
@@ -520,8 +524,15 @@ a {
 /* ---------- Prose (all body content) ---------- */
 
 .prose {
+  color: var(--body);
+
   p, li {
     line-height: 1.7;
+  }
+
+  /* :where keeps specificity low so components (e.g. .pub__me) can override. */
+  :where(strong, b) {
+    color: var(--strong);
   }
 
   p a,
